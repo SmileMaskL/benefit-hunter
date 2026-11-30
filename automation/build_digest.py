@@ -355,6 +355,7 @@ def render_html(entries: list[dict], today: date, *, embeddable: bool = False, f
         return f"""<!doctype html>
 <html lang="ko"><head><meta charset="utf-8">
 <title>지원금헌터 위젯</title>
+<meta name="robots" content="noindex, follow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="css/style.css">
 <style>body{{margin:0;padding:.6rem;font-size:.85rem}} main{{padding:0;max-width:none}} h1{{font-size:.95rem;margin:0 0 .6rem}}</style>
@@ -384,7 +385,22 @@ def render_html(entries: list[dict], today: date, *, embeddable: bool = False, f
     # "중복 콘텐츠"로 보지 않도록, 영구적으로 안 바뀌는 아카이브 쪽 주소를
     # 정식 주소(canonical)로 지정한다 — index.html은 매일 내용이 바뀌는
     # "오늘자 미리보기", 아카이브가 그날의 진짜 permalink라는 개념.
-    canonical_url = f"{page_url}archive/{today.isoformat()}.html" if page_url else f"archive/{today.isoformat()}.html"
+    #
+    # 2026-11-30 변경: 홈페이지(index.html)의 canonical이 매일 바뀌는 아카이브
+    # 주소를 가리키면, 검색엔진은 홈페이지를 "그날 아카이브의 사본"으로 보고
+    # 홈페이지 자체를 색인·순위에서 빼 버린다. 링크·클릭 신호도 하루짜리
+    # 아카이브로 흩어져 쌓이지 않는다. 그래서 각 페이지가 자기 자신을
+    # canonical로 갖도록 바꾼다 — 홈페이지는 "지원금" 검색어로 순위를 쌓는
+    # 대표 주소, 아카이브는 날짜별 permalink.
+    is_archive = asset_prefix == "../"
+    archive_url = f"{page_url}archive/{today.isoformat()}.html" if page_url else f"archive/{today.isoformat()}.html"
+    canonical_url = archive_url if is_archive else (page_url or "./")
+    # 제목: 홈페이지는 날짜 대신 사람들이 실제로 검색하는 단어를 앞에 둔다
+    # (날짜가 들어간 제목은 다음 날이면 낡아 보이고 검색어와도 안 맞는다).
+    if is_archive:
+        page_title = f"{today.isoformat()} 정부지원사업 마감임박 목록 | 지원금헌터"
+    else:
+        page_title = "정부지원금·지원사업 마감임박 모음 (매일 업데이트) | 지원금헌터"
     top_title = top[0]["title"] if top else "오늘의 지원사업"
     # 예전 설명은 오늘의 TOP1 공고 하나로만 채워져서("마감임박 D-3: 성북구
     # 중장년 기술창업센터 입주기업...") 검색 결과에 특정 지역·업종 공고 하나만
@@ -421,10 +437,12 @@ def render_html(entries: list[dict], today: date, *, embeddable: bool = False, f
     og_image_url = f"{page_url}og-image.png" if page_url else ""
     og_tags = f"""
 {site_verification}<link rel="canonical" href="{escape(canonical_url)}">
-<meta property="og:title" content="지원금헌터 — {today.isoformat()}">
+<meta property="og:title" content="{escape(page_title)}">
 <meta property="og:description" content="{escape(description)}">
 <meta property="og:type" content="website">
-{f'<meta property="og:url" content="{escape(page_url)}">' if page_url else ''}
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="지원금헌터">
+{f'<meta property="og:url" content="{escape(canonical_url)}">' if page_url else ''}
 {f'<meta property="og:image" content="{escape(og_image_url)}">' if og_image_url else ''}
 {f'<meta property="og:image:width" content="1200">' if og_image_url else ''}
 {f'<meta property="og:image:height" content="630">' if og_image_url else ''}
@@ -566,7 +584,7 @@ def render_html(entries: list[dict], today: date, *, embeddable: bool = False, f
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<title>지원금헌터 — {today.isoformat()} 마감임박 지원사업</title>
+<title>{escape(page_title)}</title>
 <meta name="description" content="{escape(description)}">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {css_link}{og_tags}{head_extra}
