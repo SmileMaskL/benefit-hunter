@@ -114,3 +114,9 @@
 
 도메인/카카오톡 채널명은 `지원금헌터` 그대로 확보하는 것을 권장 —
 `jiwonhunter` 계열로 영문 표기 통일.
+
+---
+<!-- cross-links -->
+**👉 바로 사용하기: https://smilemaskl.github.io/benefit-hunter/**
+
+같은 운영자의 다른 무료 도구: [연봉 실수령액·퇴직금 계산기](https://smilemaskl.github.io/) · [응급의료 QR카드](https://smilemaskl.github.io/emergency-qr/) · [PixelBatch 사진 일괄 줄이기](https://smilemaskl.github.io/pixelbatch/) · [PulseGuard PC 감시](https://smilemaskl.github.io/PulseGuard/)
