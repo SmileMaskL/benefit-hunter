@@ -1,10 +1,10 @@
-🎯 지원금헌터 — [지원금헌터] 오늘 마감 D-1, 공공임대주택 상가 활용 청년창업공간  외 39건
+🎯 지원금헌터 — [지원금헌터] 오늘 마감 D-2, 디노랩 서울8기/경남4기/부산3기 모 외 39건
 
-[D-1] 공공임대주택 상가 활용 청년창업공간 입주기업 모집 공고 (전남광주통합특별시 북구청)
-  마감: 2026-11-09 ~ 2026-12-04 18:00 · http://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&id=179773
-[D-1] 2026년 여성창업 change-up 피칭 대회 참가자 모집 (달구벌여성인력개발센터)
-  마감: 2026-11-20 ~ 2026-12-04 17:00 · http://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&id=179862
-[D-3] 디노랩 서울8기/경남4기/부산3기 모집 (우리금융지주)
+[D-2] 디노랩 서울8기/경남4기/부산3기 모집 (우리금융지주)
   마감: 2026-11-13 ~ 2026-12-06 23:59 · http://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&id=179796
+[D-2] 경기창업혁신공간(동부권역_하남) 2026년  11월 신규 입주기업 모집 ((재)경기도경제과학진흥원)
+  마감: 2026-11-09 ~ 2026-12-06 18:00 · http://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&id=179758
+[D-2] 2026년 12월 KICXUP 서울 입주기업 모집공고 (씨엔티테크(주))
+  마감: 2026-11-20 ~ 2026-12-06 18:00 · http://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&id=179852
 
 전체 목록 보기: https://smilemaskl.github.io/benefit-hunter/

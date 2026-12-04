@@ -3,20 +3,6 @@ VERSION:2.0
 PRODID:-//benefit-hunter//deadlines//KO
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
-UID:9f398c1254a391fd79af2dffa143d88d@benefit-hunter
-DTSTAMP:20261204T000000Z
-DTSTART;VALUE=DATE:20261204
-SUMMARY:[마감] 공공임대주택 상가 활용 청년창업공간 입주기업 모집 공고 (전남광주통합특별시 북구청)
-URL:http://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&id=179773
-END:VEVENT
-BEGIN:VEVENT
-UID:8e36cc00d4be0de0114490a0f6a99bb2@benefit-hunter
-DTSTAMP:20261204T000000Z
-DTSTART;VALUE=DATE:20261204
-SUMMARY:[마감] 2026년 여성창업 change-up 피칭 대회 참가자 모집 (달구벌여성인력개발센터)
-URL:http://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&id=179862
-END:VEVENT
-BEGIN:VEVENT
 UID:a303a44881b43f845747aee17d2fe589@benefit-hunter
 DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20261206
@@ -45,13 +31,6 @@ SUMMARY:[마감] 2026년 K-뷰티 수출 거점 육성사업 참여기업 추가
 URL:https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128259
 END:VEVENT
 BEGIN:VEVENT
-UID:f4b0a2813f1b86effe005b036b8d9a50@benefit-hunter
-DTSTAMP:20261208T000000Z
-DTSTART;VALUE=DATE:20261208
-SUMMARY:[마감] 2026년 전남광주 e-모빌리티 수출활성화 기업지원 기업지원 프로그램 지원대상 모집 재공고 (전남광주통합특별시)
-URL:https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128248
-END:VEVENT
-BEGIN:VEVENT
 UID:76e410820dd8bc9e06ca775a7174c38f@benefit-hunter
 DTSTAMP:20261208T000000Z
 DTSTART;VALUE=DATE:20261208
@@ -73,25 +52,18 @@ SUMMARY:[마감] 2026년 5차 국립공주대학교 창업보육센터 입주기
 URL:http://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&id=179819
 END:VEVENT
 BEGIN:VEVENT
-UID:6e7e6d1ec5be9f9ef5b71c9e8a23421b@benefit-hunter
+UID:33327f93386848699d82194127917741@benefit-hunter
 DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261209
-SUMMARY:[마감] 관악구 2026년 스마트기기 지원사업 신청접수 연장 공고 (서울특별시)
-URL:https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128253
+SUMMARY:[마감] 나주시 2027년 농산물 중형 저온저장고 설치 지원사업 신청 공고 (전남광주통합특별시)
+URL:https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128271
 END:VEVENT
 BEGIN:VEVENT
-UID:2ad86370892f0c90abe1108e650006de@benefit-hunter
+UID:ecc1d427482370e4f4f5ab916dfa8f01@benefit-hunter
 DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261209
-SUMMARY:[마감] 2026년 지역거점 AX 혁신 기술개발 사업 신규지원 대상과제 재공고(응용 제품 AX R&D) (산업통상부)
-URL:https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128249
-END:VEVENT
-BEGIN:VEVENT
-UID:66406ef68a0486fa0b8e2dbade91c2af@benefit-hunter
-DTSTAMP:20261210T000000Z
-DTSTART;VALUE=DATE:20261210
-SUMMARY:[마감] 산청군 2026년 3차 외국인근로자 주거환경개선 지원사업 공고 (경상남도)
-URL:https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128257
+SUMMARY:[마감] 2026년 4차 전력정보화 및 정책지원사업(재생에너지 분야) 과제 공고(수행기관 재선정) (기후에너지환경부)
+URL:https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128270
 END:VEVENT
 BEGIN:VEVENT
 UID:210225af6a45b5b660b89e248375d0de@benefit-hunter
@@ -115,6 +87,13 @@ SUMMARY:[마감] 2027년 상반기 「IBK창공(創工) 서울대캠프」 모�
 URL:http://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&id=179814
 END:VEVENT
 BEGIN:VEVENT
+UID:0406a2cb56ad3469d445a10a2cdcd50f@benefit-hunter
+DTSTAMP:20261211T000000Z
+DTSTART;VALUE=DATE:20261211
+SUMMARY:[마감] 2026년 시리즈ㆍ영상 촬영 제작 지원사업 연장 공고 (대전광역시)
+URL:https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128265
+END:VEVENT
+BEGIN:VEVENT
 UID:60fef69f093dc6a5337bcaeaa4f40f3f@benefit-hunter
 DTSTAMP:20261211T000000Z
 DTSTART;VALUE=DATE:20261211
@@ -136,25 +115,18 @@ SUMMARY:[마감] 2027년 서울소셜벤처허브 1차 신규 입주기업 모�
 URL:http://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&id=179850
 END:VEVENT
 BEGIN:VEVENT
-UID:a99c1ce9b7010bced664a0da26cfcbc5@benefit-hunter
-DTSTAMP:20261214T000000Z
-DTSTART;VALUE=DATE:20261214
-SUMMARY:[마감] 강북구 착한가격업소 지정 신청 공고 (서울특별시)
-URL:https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128252
-END:VEVENT
-BEGIN:VEVENT
-UID:a421d36066c0c20d5c4391f8a7cda8d5@benefit-hunter
-DTSTAMP:20261214T000000Z
-DTSTART;VALUE=DATE:20261214
-SUMMARY:[마감] 2027년 프랑스 파리 복합소재 및 신소재 박람회 참가 지원사업 참가업체 모집 공고 (경상남도)
-URL:https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128247
-END:VEVENT
-BEGIN:VEVENT
-UID:bbeec6aa42ef8679f302ca42a6de92d2@benefit-hunter
+UID:da63d4facf740492934330b446d3ac4b@benefit-hunter
 DTSTAMP:20261215T000000Z
 DTSTART;VALUE=DATE:20261215
-SUMMARY:[마감] 서귀포시 2027년 1분기 서귀포in정 입점업체 공개모집 공고 (제주특별자치도)
-URL:https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128250
+SUMMARY:[마감] MWC 2027 - 4YFN 한국 공동관 참가기업 모집 공고 (산업통상부)
+URL:https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128269
+END:VEVENT
+BEGIN:VEVENT
+UID:eaf64adae6269981f62107da68405a31@benefit-hunter
+DTSTAMP:20261215T000000Z
+DTSTART;VALUE=DATE:20261215
+SUMMARY:[마감] 2027년 1차 소상공인 민간아이돌봄서비스 이용 가구 모집 공고 (서울특별시)
+URL:https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128264
 END:VEVENT
 BEGIN:VEVENT
 UID:eb57c22d3c1c74921a35aba5e0a1758c@benefit-hunter
@@ -178,18 +150,32 @@ SUMMARY:[마감] 2026 AI 솔루션 세미나 - AI 트랜스포메이션 전략 (
 URL:http://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&id=179888
 END:VEVENT
 BEGIN:VEVENT
-UID:a6e4f8879ae502db11ed8cbbf60e3780@benefit-hunter
+UID:a93dcf9f1d9fee5511707d53afba9187@benefit-hunter
 DTSTAMP:20261218T000000Z
 DTSTART;VALUE=DATE:20261218
-SUMMARY:[마감] 시설채소 바이러스 피해농가 경영안정 지원 농어촌진흥기금 특별융자 지원계획 공고 (경상남도)
-URL:https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128256
+SUMMARY:[마감] 4극3특 과학기술혁신지원사업 오픈이노베이션 랩 시험분석ㆍ인증 지원 참여기업 모집 공고 (과학기술정보통신부)
+URL:https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128262
 END:VEVENT
 BEGIN:VEVENT
-UID:ec1ab533b31b4c487bad57c0fa8a2365@benefit-hunter
+UID:9ba3caaaf47d1906f2d6969ff54fae39@benefit-hunter
 DTSTAMP:20261218T000000Z
 DTSTART;VALUE=DATE:20261218
-SUMMARY:[마감] 2026년 12월 문화산업특화보증 공고 (문화체육관광부)
-URL:https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128246
+SUMMARY:[마감] 4극3특 과학기술혁신지원사업 오픈이노베이션 랩 시제품 제작 및 국내외 BM 고도화 지원 참여기업 모집 공고 (과학기술정보통신부)
+URL:https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128261
+END:VEVENT
+BEGIN:VEVENT
+UID:1116dce9310e74b2af318f5257d227f7@benefit-hunter
+DTSTAMP:20261218T000000Z
+DTSTART;VALUE=DATE:20261218
+SUMMARY:[마감] 「벤처확인 도전기업」인증 획득 가능성 진단 평가 신청기업 모집 ((사)한국중소기업발전협회)
+URL:http://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&id=179954
+END:VEVENT
+BEGIN:VEVENT
+UID:b559a0d64fd838fcb3573996182195a2@benefit-hunter
+DTSTAMP:20261221T000000Z
+DTSTART;VALUE=DATE:20261221
+SUMMARY:[마감] 보령시 2027년 청년어촌정착지원사업 사업대상자 모집 공고 (충청남도)
+URL:https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128263
 END:VEVENT
 BEGIN:VEVENT
 UID:87ce4fac1250c662a3caba170e9cd682@benefit-hunter
@@ -199,18 +185,11 @@ SUMMARY:[마감] 창녕군 2027년 청년창업농 맞춤형 지원사업 신청
 URL:https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128260
 END:VEVENT
 BEGIN:VEVENT
-UID:4660b61bddf2cec03e4f4e8fb36a599d@benefit-hunter
+UID:da09e66ab869938f8971ddc054ee8b87@benefit-hunter
 DTSTAMP:20261222T000000Z
 DTSTART;VALUE=DATE:20261222
-SUMMARY:[마감] 사천시 2026년 해양수산 보조사업 신청 공고(인증부표 보급지원 추가 사업비) (경상남도)
-URL:https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128254
-END:VEVENT
-BEGIN:VEVENT
-UID:037b106c28ff2a77ab1157bb40b45478@benefit-hunter
-DTSTAMP:20261222T000000Z
-DTSTART;VALUE=DATE:20261222
-SUMMARY:[마감] 진주시 2027년 청년창업농 맞춤형 지원사업 신청 공고 (경상남도)
-URL:https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128251
+SUMMARY:[마감] 2027년 한국장학재단 창업기숙사 입주생 모집 안내 (한국장학재단)
+URL:http://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&id=179908
 END:VEVENT
 BEGIN:VEVENT
 UID:396fa5078093958794d48299a75bba01@benefit-hunter
@@ -225,6 +204,20 @@ DTSTAMP:20261228T000000Z
 DTSTART;VALUE=DATE:20261228
 SUMMARY:[마감] 2027년 글로벌 액셀러레이팅(GMEP) 지원사업 주관기관 모집 공고 (창업진흥원)
 URL:http://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&id=179887
+END:VEVENT
+BEGIN:VEVENT
+UID:4d7dd0676401686b9f12c9633dee494a@benefit-hunter
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20261231
+SUMMARY:[마감] 광산구 2026년 임차 소상공인 카드수수료 지원사업 공고 (전남광주통합특별시)
+URL:https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128272
+END:VEVENT
+BEGIN:VEVENT
+UID:44117a4fb99cb632f1c39f36f4aeb287@benefit-hunter
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20261231
+SUMMARY:[마감] 서귀포시 2027년 유기농업자재 지원사업 신청ㆍ접수 공고 (제주특별자치도)
+URL:https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128267
 END:VEVENT
 BEGIN:VEVENT
 UID:514afac7b30ea49564ad520cc7f60554@benefit-hunter
