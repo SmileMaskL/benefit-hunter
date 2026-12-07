@@ -3,27 +3,6 @@ VERSION:2.0
 PRODID:-//benefit-hunter//deadlines//KO
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
-UID:a303a44881b43f845747aee17d2fe589@benefit-hunter
-DTSTAMP:20261206T000000Z
-DTSTART;VALUE=DATE:20261206
-SUMMARY:[마감] 디노랩 서울8기/경남4기/부산3기 모집 (우리금융지주)
-URL:http://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&id=179796
-END:VEVENT
-BEGIN:VEVENT
-UID:d8dbb831973026573f416728a57be7de@benefit-hunter
-DTSTAMP:20261206T000000Z
-DTSTART;VALUE=DATE:20261206
-SUMMARY:[마감] 경기창업혁신공간(동부권역_하남) 2026년  11월 신규 입주기업 모집 ((재)경기도경제과학진흥원)
-URL:http://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&id=179758
-END:VEVENT
-BEGIN:VEVENT
-UID:458ea5083203cce73b1936a00a104809@benefit-hunter
-DTSTAMP:20261206T000000Z
-DTSTART;VALUE=DATE:20261206
-SUMMARY:[마감] 2026년 12월 KICXUP 서울 입주기업 모집공고 (씨엔티테크(주))
-URL:http://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&id=179852
-END:VEVENT
-BEGIN:VEVENT
 UID:737c3a5fd4d5486a36598df112007c49@benefit-hunter
 DTSTAMP:20261208T000000Z
 DTSTART;VALUE=DATE:20261208
@@ -115,6 +94,13 @@ SUMMARY:[마감] 2027년 서울소셜벤처허브 1차 신규 입주기업 모�
 URL:http://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&id=179850
 END:VEVENT
 BEGIN:VEVENT
+UID:5ad474bf69a0db45dc43a7a704aca7c3@benefit-hunter
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20261214
+SUMMARY:[마감] 2026년 초기창업패키지 헥토파이낸셜 오픈이노베이션 밋업 참가기업 모집공고 (씨엔티테크(주))
+URL:http://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&id=179911
+END:VEVENT
+BEGIN:VEVENT
 UID:da63d4facf740492934330b446d3ac4b@benefit-hunter
 DTSTAMP:20261215T000000Z
 DTSTART;VALUE=DATE:20261215
@@ -192,6 +178,13 @@ SUMMARY:[마감] 2027년 한국장학재단 창업기숙사 입주생 모집 안
 URL:http://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&id=179908
 END:VEVENT
 BEGIN:VEVENT
+UID:0139422918b1921ad1f2d6393466c4c8@benefit-hunter
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20261223
+SUMMARY:[마감] 2027년도 초격차 스타트업 프로젝트 기술 사업화 주관기관 모집 공고 (창업진흥원)
+URL:http://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&id=179953
+END:VEVENT
+BEGIN:VEVENT
 UID:396fa5078093958794d48299a75bba01@benefit-hunter
 DTSTAMP:20261224T000000Z
 DTSTART;VALUE=DATE:20261224
@@ -260,6 +253,13 @@ DTSTAMP:20270112T000000Z
 DTSTART;VALUE=DATE:20270112
 SUMMARY:[마감] '26년 하반기 중소기업 장기 정보화 전략 수립 컨설팅 지원 사업 (포항공과대학교)
 URL:http://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&id=179890
+END:VEVENT
+BEGIN:VEVENT
+UID:df66f8e37f5157b2809fc8b8a990b527@benefit-hunter
+DTSTAMP:20270112T000000Z
+DTSTART;VALUE=DATE:20270112
+SUMMARY:[마감] ’26년 하반기 소규모 중소기업 혁신 도약(Jump-Up) 지원 사업 (포항공과대학교)
+URL:http://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&id=179901
 END:VEVENT
 BEGIN:VEVENT
 UID:73fa5710dcab95e44b41cc954c5848ca@benefit-hunter
