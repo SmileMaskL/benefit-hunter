@@ -1,10 +1,10 @@
-🎯 지원금헌터 — [지원금헌터] 오늘 마감 D-1, 2026년 K-뷰티 수출 거점 육성사 외 39건
+🎯 지원금헌터 — [지원금헌터] 오늘 마감 D-0, 1인기업 & 예비·초기창업자 환영!  외 39건
 
-[D-1] 2026년 K-뷰티 수출 거점 육성사업 참여기업 추가 모집 공고 (경상북도)
-  마감: 2026-12-01 ~ 2026-12-08 · https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128259
-[D-1] 1인기업 & 예비·초기창업자 환영! 강동50+센터 공유사무실 입주자 모집(~26.12.8.(화)) (강동구청)
+[D-0] 1인기업 & 예비·초기창업자 환영! 강동50+센터 공유사무실 입주자 모집(~26.12.8.(화)) (강동구청)
   마감: 2026-11-27 ~ 2026-12-08 18:00 · http://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&id=179936
-[D-1] 취·창업 통합 네트워킹 행사 「2026 나루 Chat」 (마포청년창업취업지원센터 나루)
-  마감: 2026-11-30 ~ 2026-12-08 14:00 · http://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&id=179924
+[D-0] 2026년 5차 국립공주대학교 창업보육센터 입주기업 모집 2차 연장공고 (국립공주대학교 산학협력단)
+  마감: 2026-11-17 ~ 2026-12-08 18:00 · http://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&id=179819
+[D-1] 2026년 달구벌여성창업보육센터 6차 입주기업 모집 (달구벌여성인력개발센터)
+  마감: 2026-11-24 ~ 2026-12-09 17:00 · http://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&id=179884
 
 전체 목록 보기: https://smilemaskl.github.io/benefit-hunter/
