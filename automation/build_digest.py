@@ -211,7 +211,7 @@ def _ad_slot(position: str) -> str:
   <ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="{ADSENSE_CLIENT_ID}" data-ad-slot="{slot}" data-ad-format="auto" data-full-width-responsive="true"></ins>
   <script>(adsbygoogle = window.adsbygoogle || []).push({{}});</script>
 </div>"""
-    return f'<div class="{css_class}">광고 영역 — 애드센스 승인 후 이 자리에 표시됩니다 (MY_SETUP_CHECKLIST.md 참고)</div>'
+    return ""
 
 
 def _ad_side(position: str) -> str:
@@ -453,12 +453,17 @@ def render_html(entries: list[dict], today: date, *, embeddable: bool = False, f
     subscribe_html = "" if (for_email or embeddable) else render_subscribe_box()
     css_link = EMAIL_STYLE if for_email else f'<link rel="stylesheet" href="{p}css/style.css">'
     head_extra = "" if for_email else f"{_ga_snippet()}{_adsense_head_snippet()}"
+    # 2026-12-09: 날짜별 아카이브는 외부 공고 목록을 그대로 담은 페이지라 애드센스가
+    # "가치가 별로 없는 콘텐츠"로 판단하는 주 원인이 된다. 검색 색인(noindex)과
+    # 광고에서 모두 빼고, 사람이 지난 공고를 찾아보는 용도로만 남긴다.
+    if is_archive and not for_email:
+        head_extra = '\n<meta name="robots" content="noindex, follow">' + _ga_snippet()
     # 2026-09-28: 애드센스가 "가치가 별로 낮은 콘텐츠"로 반려 - 공고 목록 위주의
     # 얇은 본문에 광고가 5개(top/mid/bottom/좌우 사이드)나 붙어 광고 밀도가
     # 너무 높았던 게 원인으로 보인다. 재검토를 통과하려고 본문 맨 아래 1개만 남긴다.
     top_ad = ""
     mid_ad = ""
-    bottom_ad = "" if (for_email or embeddable) else _ad_slot("bottom")
+    bottom_ad = "" if (for_email or embeddable or is_archive) else _ad_slot("bottom")
     left_side = ""
     right_side = ""
     affiliate_html_top = "" if (for_email or embeddable) else render_affiliate_banner("top")
@@ -755,16 +760,7 @@ def render_sitemap(today: date) -> str:
     base = f"{PAGES_URL}/" if PAGES_URL else "https://smilemaskl.github.io/benefit-hunter/"
     urls = [(base, today, "daily", "1.0")]
 
-    archive_files = sorted(
-        f for f in os.listdir(ARCHIVE_DIR)
-        if f.endswith(".html") and f != "index.html"
-    ) if os.path.isdir(ARCHIVE_DIR) else []
-    for fname in archive_files:
-        try:
-            d = date.fromisoformat(fname[:-len(".html")])
-        except ValueError:
-            continue  # 예상 못한 파일명은 조용히 건너뜀
-        urls.append((f"{base}archive/{fname}", d, "never", "0.5"))
+    # 2026-12-09: 날짜별 아카이브(외부 공고 목록)는 noindex 처리했으므로 사이트맵에 넣지 않는다.
 
     urls.append((f"{base}archive/", today, "daily", "0.6"))
     urls.append((f"{base}guide.html", today, "monthly", "0.7"))
@@ -833,6 +829,21 @@ def _toggle_old_coupang(text: str) -> str:
     return _COUPANG_BLOCK_RE.sub(_hide, text)
 
 
+_ADS_SCRIPT_RE = re.compile(r'\n?<script async src="https://pagead2\.googlesyndication\.com/[^"]*"[^>]*></script>')
+_AD_SLOT_RE = re.compile(r'<div class="ad-slot[^"]*">\s*(?:<ins class="adsbygoogle".*?</ins>\s*<script>.*?</script>\s*|광고 영역[^<]*)</div>\n?', re.S)
+_SIDE_AD_RE = re.compile(r'(<aside class="side-rail [^"]*">).*?(</aside>)', re.S)
+
+
+def _strip_archive_ads(text: str) -> str:
+    """아카이브 페이지에서 광고 코드를 빼고 noindex를 붙인다(여러 번 실행해도 안전)."""
+    text = _ADS_SCRIPT_RE.sub("", text)
+    text = _AD_SLOT_RE.sub("", text)
+    text = _SIDE_AD_RE.sub(r"\1\2", text)
+    if 'name="robots"' not in text:
+        text = text.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="robots" content="noindex, follow">', 1)
+    return text
+
+
 def repair_old_archives() -> int:
     """예전 버전이 만든 docs/archive/YYYY-MM-DD.html은 css/js/메뉴가 상대경로
     그대로라 스타일이 깨져 있다. 매 실행마다 "../" 보정을 적용한다 — 이미
@@ -858,6 +869,7 @@ def repair_old_archives() -> int:
         for old, new in fixes:
             new_text = new_text.replace(old, new)
         new_text = _toggle_old_coupang(new_text)
+        new_text = _strip_archive_ads(new_text)
         if new_text != text:
             with open(path, "w", encoding="utf-8") as f:
                 f.write(new_text)
