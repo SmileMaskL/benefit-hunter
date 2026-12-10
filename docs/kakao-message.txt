@@ -1,10 +1,10 @@
-🎯 지원금헌터 — [지원금헌터] 오늘 마감 D-0, 2026년 달구벌여성창업보육센터 6차 외 39건
+🎯 지원금헌터 — [지원금헌터] 오늘 마감 D-1, 2026년 3차 포텐셜씨드(Poten 외 39건
 
-[D-0] 2026년 달구벌여성창업보육센터 6차 입주기업 모집 (달구벌여성인력개발센터)
-  마감: 2026-11-24 ~ 2026-12-09 17:00 · http://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&id=179884
-[D-1] 「유니콘 랩(U-Lab) 대구」2026년 3차 입주기업 모집 공고 (대구창조경제혁신센터)
-  마감: 2026-11-25 ~ 2026-12-10 16:00 · http://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&id=179903
-[D-1] 2026 DDM  Startup Home Coming (우리의 성장이 만드는 변화) (광운대학교산학협력단)
-  마감: 2026-11-17 ~ 2026-12-10 12:00 · http://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&id=179827
+[D-1] 2026년 3차 포텐셜씨드(Potential Seed) 경작형 프로그램 참여기업 모집 공고 (울산창조경제혁신센터)
+  마감: 2026-11-23 ~ 2026-12-11 16:00 · http://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&id=179860
+[D-1] 경기과학기술대학교 창업보육센터 입주기업 모집 10차 (경기과학기술대학교 산학협력단)
+  마감: 2026-11-23 ~ 2026-12-11 18:00 · http://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&id=179863
+[D-3] 2027년 서울소셜벤처허브 1차 신규 입주기업 모집 (서울소셜벤처허브)
+  마감: 2026-11-20 ~ 2026-12-13 23:59 · http://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&id=179850
 
 전체 목록 보기: https://smilemaskl.github.io/benefit-hunter/
