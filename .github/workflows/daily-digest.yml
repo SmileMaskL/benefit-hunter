@@ -2,9 +2,23 @@ name: 지원금헌터 매일 발행
 
 on:
   schedule:
-    # UTC 23:00 (일~목) = KST 08:00 (월~금). 즉 KST 기준 평일 아침 8시 실행.
-    - cron: "0 23 * * 0-4"
-  workflow_dispatch: {}  # Actions 탭에서 수동 실행 버튼으로도 즉시 테스트 가능
+    # GitHub 무료 예약 실행은 몇 시간씩 늦게 시작되는 일이 잦다(실측 4~9시간).
+    # 그래서 KST 평일 새벽 03:00에 먼저 실행하고, 08:00에 한 번 더 예약해 둔다.
+    # 같은 KST 날짜의 발행본(docs/archive/<날짜>.html)이 이미 있으면 두 번째 실행은
+    # 아무것도 하지 않는다(이메일·푸시 중복 발송 방지).
+    - cron: "0 18 * * 0-4"   # KST 03:00 (월~금)
+    - cron: "0 23 * * 0-4"   # KST 08:00 (월~금) 예비
+  workflow_dispatch:  # Actions 탭에서 수동 실행 버튼으로도 즉시 테스트 가능
+    inputs:
+      force:
+        description: "오늘 이미 발행했어도 다시 발행 (이메일·푸시도 다시 발송됨)"
+        type: boolean
+        default: false
+
+# 두 예약이 겹쳐도 차례로 실행되게 한다(뒤 실행은 앞 실행이 올린 발행본을 보고 건너뜀)
+concurrency:
+  group: daily-digest
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -19,14 +33,30 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      - name: 오늘(KST) 이미 발행했는지 확인
+        id: guard
+        env:
+          FORCE: ${{ github.event_name == 'workflow_dispatch' && inputs.force && 'true' || 'false' }}
+        run: |
+          d=$(TZ=Asia/Seoul date +%F)
+          if [ "$FORCE" != "true" ] && [ -f "docs/archive/$d.html" ]; then
+            echo "오늘($d) 발행본이 이미 있어 건너뜁니다."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - uses: actions/setup-python@v7
+        if: steps.guard.outputs.skip != 'true'
         with:
           python-version: "3.12"
 
       - name: 의존성 설치
+        if: steps.guard.outputs.skip != 'true'
         run: pip install -r automation/requirements.txt
 
       - name: 구독자 명단 복원 (비공개 Secret → 로컬 CSV, 저장소엔 절대 커밋 안 됨)
+        if: steps.guard.outputs.skip != 'true'
         env:
           SUBSCRIBERS_CSV_B64: ${{ secrets.SUBSCRIBERS_CSV_B64 }}
         run: |
@@ -35,6 +65,7 @@ jobs:
           fi
 
       - name: 오늘의 다이제스트 생성 (기업마당 + K-Startup 수집 → HTML/RSS/ICS/위젯/검색색인/사이트맵)
+        if: steps.guard.outputs.skip != 'true'
         env:
           ONESIGNAL_APP_ID: ${{ secrets.ONESIGNAL_APP_ID }}
           SENDER_EMAIL: ${{ secrets.SENDER_EMAIL }}
@@ -59,6 +90,7 @@ jobs:
         working-directory: automation
 
       - name: 이메일 발송 (Brevo — 키/구독자 없으면 자동으로 건너뜀)
+        if: steps.guard.outputs.skip != 'true'
         env:
           BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
           SENDER_EMAIL: ${{ secrets.SENDER_EMAIL }}
@@ -67,6 +99,7 @@ jobs:
         working-directory: automation
 
       - name: 디스코드/슬랙 웹훅 중계 (설정 없으면 자동으로 건너뜀)
+        if: steps.guard.outputs.skip != 'true'
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
@@ -74,6 +107,7 @@ jobs:
         working-directory: automation
 
       - name: 브라우저 푸시 발송 (OneSignal — 설정 없으면 자동으로 건너뜀)
+        if: steps.guard.outputs.skip != 'true'
         env:
           ONESIGNAL_APP_ID: ${{ secrets.ONESIGNAL_APP_ID }}
           ONESIGNAL_API_KEY: ${{ secrets.ONESIGNAL_API_KEY }}
@@ -81,16 +115,19 @@ jobs:
         working-directory: automation
 
       - name: 구독자 CSV 흔적 제거 (커밋 대상에서 완전히 제외)
+        if: steps.guard.outputs.skip != 'true'
         run: rm -f automation/subscribers.csv
 
       - name: 결과물(docs/) 커밋 & 푸시 → GitHub Pages 자동 반영
+        if: steps.guard.outputs.skip != 'true'
         run: |
           git config user.name "benefit-hunter-bot"
           git config user.email "actions@users.noreply.github.com"
           git add docs/ Log/
-          git diff --cached --quiet || git commit -m "chore: 오늘의 다이제스트 $(date -u +'%Y-%m-%d')"
+          git diff --cached --quiet || git commit -m "chore: 오늘의 다이제스트 $(TZ=Asia/Seoul date +'%Y-%m-%d')"
           git push
 
       - name: 네이버·Bing에 즉시 색인 요청 (IndexNow — PAGES_URL 없으면 자동으로 건너뜀)
+        if: steps.guard.outputs.skip != 'true'
         run: python notify_indexnow.py
         working-directory: automation

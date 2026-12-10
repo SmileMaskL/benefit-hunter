@@ -21,7 +21,7 @@ import os
 import re
 import shutil
 import traceback
-from datetime import date, datetime
+from datetime import date, datetime, timedelta, timezone
 
 REGION_RE = re.compile(r"^\[([^\]]+)\]\s*")
 
@@ -120,11 +120,9 @@ def matches_subscriber_filters(entry: dict, region_filter: str, tags_filter: lis
 
 
 def today_kst() -> date:
-    # GitHub Actions 러너는 UTC로 동작하므로, 워크플로에서 이미 KST 기준
-    # 스케줄(daily-digest.yml 참고)로 맞춰 실행한다는 전제 하에 실행 시점의
-    # 날짜를 그대로 KST 날짜로 취급한다(실행 시각이 KST 08:00대이므로
-    # UTC 날짜와 KST 날짜가 어긋나는 자정 근접 구간이 아니다).
-    return datetime.utcnow().date()
+    # 러너는 UTC로 동작하므로 KST(UTC+9) 날짜를 직접 계산한다.
+    # (예약 실행을 KST 새벽으로 앞당겨서 UTC 날짜와 KST 날짜가 다른 시간대에 실행된다)
+    return datetime.now(timezone(timedelta(hours=9))).date()
 
 
 # ---------- Log/Error, Log/Success 공용 로깅 ----------
