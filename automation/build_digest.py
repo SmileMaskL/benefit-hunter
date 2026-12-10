@@ -699,12 +699,15 @@ def update_search_index(entries: list[dict], today: date) -> None:
 
 
 def render_archive_index() -> str:
+    # 2026-12-10: 검색 결과가 스크립트로만 채워져 HTML 본문이 비어 있으므로
+    #   광고를 두지 않고(콘텐츠 없는 화면의 광고 = 애드센스 정책 위반 위험) noindex 처리한다.
     return f"""<!doctype html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
 <title>지원금헌터 — 지난 발행 검색</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,follow">
 <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
@@ -722,7 +725,6 @@ def render_archive_index() -> str:
 <h2 class="section-title">지난 발행 검색</h2>
 <input id="q" type="search" placeholder="예: 청년, 대구, 창업 ..." style="width:100%;padding:.7rem;font-size:1rem;border:1.5px solid var(--border);border-radius:10px;margin-bottom:1rem;background:var(--card-bg);color:var(--text)">
 <ul class="digest-list" id="results"></ul>
-{_ad_slot("bottom")}
 </main>
 <footer>지원금헌터 · <a href="../guide.html">신청 가이드</a> · <a href="../about.html">소개</a> · <a href="../privacy.html">개인정보처리방침</a></footer>
 <script src="../js/common.js"></script>
@@ -762,7 +764,7 @@ def render_sitemap(today: date) -> str:
 
     # 2026-12-09: 날짜별 아카이브(외부 공고 목록)는 noindex 처리했으므로 사이트맵에 넣지 않는다.
 
-    urls.append((f"{base}archive/", today, "daily", "0.6"))
+    # 2026-12-10: 아카이브 검색 페이지도 noindex라 사이트맵에서 뺀다.
     urls.append((f"{base}guide.html", today, "monthly", "0.7"))
     urls.append((f"{base}about.html", today, "yearly", "0.3"))
     urls.append((f"{base}privacy.html", today, "yearly", "0.2"))
