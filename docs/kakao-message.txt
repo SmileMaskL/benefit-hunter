@@ -1,10 +1,10 @@
-🎯 지원금헌터 — [지원금헌터] 오늘 마감 D-1, 2026년 3차 포텐셜씨드(Poten 외 39건
+🎯 지원금헌터 — [지원금헌터] 오늘 마감 D-0, 경기과학기술대학교 창업보육센터 입주기 외 39건
 
-[D-1] 2026년 3차 포텐셜씨드(Potential Seed) 경작형 프로그램 참여기업 모집 공고 (울산창조경제혁신센터)
-  마감: 2026-11-23 ~ 2026-12-11 16:00 · http://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&id=179860
-[D-1] 경기과학기술대학교 창업보육센터 입주기업 모집 10차 (경기과학기술대학교 산학협력단)
+[D-0] 경기과학기술대학교 창업보육센터 입주기업 모집 10차 (경기과학기술대학교 산학협력단)
   마감: 2026-11-23 ~ 2026-12-11 18:00 · http://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&id=179863
-[D-3] 2027년 서울소셜벤처허브 1차 신규 입주기업 모집 (서울소셜벤처허브)
+[D-2] 2027년 서울소셜벤처허브 1차 신규 입주기업 모집 (서울소셜벤처허브)
   마감: 2026-11-20 ~ 2026-12-13 23:59 · http://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&id=179850
+[D-2] 경기창업혁신공간 서부권 「스담스담」(오픈 네트워킹) 5회차 ((재)경기도경제과학진흥원)
+  마감: 2026-12-03 ~ 2026-12-13 18:00 · http://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&id=179950
 
 전체 목록 보기: https://smilemaskl.github.io/benefit-hunter/
