@@ -266,13 +266,15 @@ def render_subscribe_box() -> str:
             if KAKAO_OPENCHAT_URL.startswith("https://open.kakao.com/") else "")
     return """<section class="subscribe-box" aria-labelledby="bh-alert-title" style="text-align:left;padding:1.2rem;line-height:1.65">
   <strong id="bh-alert-title" style="font-size:1.1rem">새 공고를 하루 한 번 모아 보세요</strong>
-  <p style="margin:5px 0 12px">평일 새 글이 발행되면 공고를 한 건으로 묶어 알려 드립니다. 중복 알림을 피하려면 이메일, 휴대폰 앱, 브라우저 중 한 가지 방법만 선택하세요.</p>
+  <p style="margin:5px 0 12px">평일 새 글이 발행되면 공고를 한 건으로 묶어 알려 드립니다. 중복 알림을 피하려면 디스코드, 이메일, 휴대폰 앱, 브라우저 중 하나만 선택하세요.</p>
   <div style="display:flex;align-items:center;flex-wrap:wrap;gap:10px">
     <button id="bh-alert-button" type="button" class="btn-primary" style="font:inherit;cursor:pointer;min-height:44px">이 브라우저에서 알림 켜기</button>
+    <a id="bh-discord-join" href="https://discord.gg/yKzXvwUzB" target="_blank" rel="noopener noreferrer" style="font-size:.95rem;font-weight:600;text-decoration:underline;display:inline-flex;align-items:center;min-height:44px">디스코드로 새 공고 받기</a>
     __CHAT__
   </div>
+  <p id="bh-discord-note" style="margin:6px 0;font-size:.9rem">디스코드에 참여한 뒤 #오늘의-지원금 채널의 알림에서 ‘모든 메시지’를 선택하세요. 사이트를 닫아도 새 공고를 확인할 수 있습니다.</p>
   <p id="bh-alert-status" aria-live="polite" style="margin:8px 0 0;font-size:.9rem"></p>
-  <p style="margin:4px 0 9px;font-size:.88rem">이 사이트를 열어 둔 브라우저에서만 작동합니다. 이 기기에 알림 설정과 발행일을 저장합니다. 사이트 데이터를 지우면 설정과 기록이 초기화됩니다.</p>
+  <p style="margin:4px 0 9px;font-size:.88rem">브라우저 알림은 이 사이트를 열어 둔 브라우저에서만 작동합니다. 이 기기에 알림 설정과 발행일을 저장합니다. 사이트 데이터를 지우면 설정과 기록이 초기화됩니다.</p>
   <details id="bh-phone" style="border-top:1px solid currentColor;padding:10px 0;margin-top:4px">
     <summary style="cursor:pointer;font-weight:600">사이트를 닫아도 휴대폰에서 받기</summary>
     <p style="margin:.55em 0">무료 RSS 앱에서 한 번만 등록하세요. 앱이 새 글을 확인할 때 알림을 표시합니다. 휴대폰의 절전 설정과 동기화 간격에 따라 늦어질 수 있습니다.</p>

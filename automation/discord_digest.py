@@ -15,6 +15,12 @@ BASE = "https://smilemaskl.github.io/benefit-hunter/"
 KST = timezone(timedelta(hours=9))
 REPO = "SmileMaskL/benefit-hunter"
 SECRET_NAME = "BENEFIT_DISCORD_WEBHOOK_URL"
+# The public announcements destination is independent of the secret URL.
+# Never infer these values from the webhook or the public digest.
+PUBLIC_GUILD = "1582289917722103830"
+PUBLIC_CHANNEL = "1582289918506569871"
+INCOMING_WEBHOOK = 1
+MAX_RESPONSE = 65536
 SNOWFLAKE = r"[1-9][0-9]{16,19}"
 ENDPOINT = re.compile(r"https://discord\.com(/api/webhooks/(" + SNOWFLAKE + r")/[A-Za-z0-9_-]{40,160})")
 
@@ -60,27 +66,59 @@ def payload(issue, day):
     return json.dumps(notice, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
 
 
-def _post(route, webhook_id, body):
-    """One HTTPS request, no proxy, redirects, retry, or response logging."""
+def _unique_object(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("ambiguous response")
+        result[key] = value
+    return result
+
+
+def _discord(method, route, body=None):
+    """Only return routing fields. Never follow redirects, retry or log the response."""
     con = HTTPSConnection("discord.com", timeout=8)
     try:
-        con.request("POST", route + "?wait=true", body=body, headers={
-            "Content-Type": "application/json; charset=utf-8",
+        headers = {
+            "Accept": "application/json",
+            "Accept-Encoding": "identity",
+            "Cache-Control": "no-cache, no-store",
             "User-Agent": "BenefitHunterDaily/1.0",
             "Connection": "close",
-        })
+        }
+        if body is not None:
+            headers["Content-Type"] = "application/json; charset=utf-8"
+        con.request(method, route, body=body, headers=headers)
         response = con.getresponse()
-        if response.status != 200:
-            return False
-        raw = response.read(65537)
-        if len(raw) > 65536:
-            return False
-        message = json.loads(raw)
-        return (isinstance(message, dict) and message.get("webhook_id") == webhook_id
-                and isinstance(message.get("id"), str)
-                and re.fullmatch(SNOWFLAKE, message["id"]) is not None)
+        if response.status != 200 or response.headers.get_content_type() != "application/json":
+            return {}
+        raw = response.read(MAX_RESPONSE + 1)
+        if len(raw) > MAX_RESPONSE:
+            return {}
+        obj = json.loads(raw.decode("utf-8"), object_pairs_hook=_unique_object)
+        if not isinstance(obj, dict):
+            return {}
+        return {key: obj[key] for key in ("id", "type", "guild_id", "channel_id", "webhook_id")
+                if key in obj}
     finally:
         con.close()
+
+
+def _target_matches(route, webhook_id):
+    metadata = _discord("GET", route)
+    return (metadata.get("id") == webhook_id
+            and type(metadata.get("type")) is int and metadata["type"] == INCOMING_WEBHOOK
+            and metadata.get("guild_id") == PUBLIC_GUILD
+            and metadata.get("channel_id") == PUBLIC_CHANNEL)
+
+
+def _post(route, webhook_id, body):
+    message = _discord("POST", route + "?wait=true", body)
+    return (message.get("webhook_id") == webhook_id
+            and message.get("channel_id") == PUBLIC_CHANNEL
+            and message.get("guild_id", PUBLIC_GUILD) == PUBLIC_GUILD
+            and isinstance(message.get("id"), str)
+            and re.fullmatch(SNOWFLAKE, message["id"]) is not None)
 
 
 def run(env, docs=None):
@@ -120,6 +158,8 @@ def run(env, docs=None):
             return "duplicate"
         if kst_day() != day:
             return "withheld"
+        if not _target_matches(matched[1], matched[2]) or kst_day() != day:
+            return "withheld"
         started = True
         return "accepted" if _post(matched[1], matched[2], body) else "uncertain"
     except Exception:
@@ -131,7 +171,7 @@ def main():
     result = run(os.environ)
     messages = {
         "disabled": "디스코드 공지가 꺼져 있거나 설정되지 않았습니다.",
-        "withheld": "::warning::신규 공개 조건 또는 설정을 확인할 수 없어 디스코드 전송을 생략했습니다.",
+        "withheld": "::warning::신규 공개 조건 또는 공지 서버와 채널을 확인할 수 없어 디스코드 전송을 생략했습니다.",
         "duplicate": "이번 실행에서 이미 처리한 공지이므로 다시 보내지 않습니다.",
         "accepted": "디스코드에서 공개 공지 메시지 생성을 확인했습니다.",
         "uncertain": "::warning::디스코드 메시지 생성 미확인. 중복 방지를 위해 재전송하지 않습니다.",
