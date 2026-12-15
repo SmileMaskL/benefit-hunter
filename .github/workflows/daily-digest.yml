@@ -136,6 +136,8 @@ jobs:
         run: python notify_indexnow.py
 
   verify-deployment:
+    outputs:
+      public_ok: ${{ steps.verified.outputs.ok }}
     needs: build-and-publish
     if: needs.build-and-publish.outputs.sha != ''
     runs-on: ubuntu-latest
@@ -185,3 +187,64 @@ jobs:
           PUBLIC_OK: ${{ steps.verified.outputs.ok }}
           FORCE: ${{ inputs.force && 'true' || 'false' }}
         run: python3 automation/announce_feed.py
+
+  discord-public-digest:
+    needs: [build-and-publish, verify-deployment]
+    if: >-
+      github.repository == 'SmileMaskL/benefit-hunter' &&
+      github.ref == 'refs/heads/main' &&
+      (github.event.repository.visibility == 'public' || toJSON(github.event.repository.private) == 'false') &&
+      github.event_name == 'schedule' && github.run_attempt == '1' && !inputs.force &&
+      vars.BENEFIT_DISCORD_ENABLED == 'true' &&
+      needs.build-and-publish.result == 'success' &&
+      needs.verify-deployment.result == 'success' &&
+      needs.build-and-publish.outputs.first == 'true' &&
+      needs.build-and-publish.outputs.sha != '' &&
+      needs.verify-deployment.outputs.public_ok == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.build-and-publish.outputs.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /automation/discord_digest.py
+            /docs/daily.json
+            /docs/archive/${{ needs.build-and-publish.outputs.day }}.html
+      - name: 오늘 보관본이 현재 커밋에서 처음 추가됐는지 확인
+        id: once
+        env:
+          DAY: ${{ needs.build-and-publish.outputs.day }}
+          EXPECTED: ${{ needs.build-and-publish.outputs.sha }}
+        run: |
+          set -euo pipefail
+          test "$DAY" = "$(TZ=Asia/Seoul date +%F)"
+          test "$EXPECTED" = "$(git rev-parse HEAD)"
+          test "$(git rev-parse --is-shallow-repository)" = false
+          file="docs/archive/$DAY.html"
+          test -s "$file"
+          additions=$(git log --full-history --no-renames --diff-filter=A --format=%H HEAD -- "$file")
+          if [ "$additions" = "$EXPECTED" ]; then
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::이전 발행 또는 복구 이력이 있어 디스코드 공지를 생략합니다."
+          fi
+      - name: 디스코드 공지 전용 채널에 날짜와 건수 및 공개 링크만 전달
+        if: steps.once.outputs.ok == 'true'
+        continue-on-error: true
+        env:
+          BENEFIT_DISCORD_ENABLED: ${{ vars.BENEFIT_DISCORD_ENABLED }}
+          BENEFIT_DISCORD_WEBHOOK_URL: ${{ secrets.BENEFIT_DISCORD_WEBHOOK_URL }}
+          FIRST_DAY: ${{ needs.build-and-publish.outputs.day }}
+          FIRST_PUBLICATION: ${{ needs.build-and-publish.outputs.first }}
+          PUBLIC_OK: ${{ needs.verify-deployment.outputs.public_ok }}
+          PUBLIC_REPO: ${{ (github.event.repository.visibility == 'public' || toJSON(github.event.repository.private) == 'false') && 'true' || 'false' }}
+          FORCE: ${{ inputs.force && 'true' || 'false' }}
+          ARCHIVE_ADDED_ONCE: ${{ steps.once.outputs.ok }}
+        run: python3 -I -S -B automation/discord_digest.py
