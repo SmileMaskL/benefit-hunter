@@ -3,13 +3,6 @@ VERSION:2.0
 PRODID:-//benefit-hunter//deadlines//KO
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
-UID:5ad474bf69a0db45dc43a7a704aca7c3@benefit-hunter
-DTSTAMP:20261214T000000Z
-DTSTART;VALUE=DATE:20261214
-SUMMARY:[마감] 2026년 초기창업패키지 헥토파이낸셜 오픈이노베이션 밋업 참가기업 모집공고 (씨엔티테크(주))
-URL:http://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&id=179911
-END:VEVENT
-BEGIN:VEVENT
 UID:eb57c22d3c1c74921a35aba5e0a1758c@benefit-hunter
 DTSTAMP:20261215T000000Z
 DTSTART;VALUE=DATE:20261215
@@ -29,6 +22,13 @@ DTSTAMP:20261216T000000Z
 DTSTART;VALUE=DATE:20261216
 SUMMARY:[마감] 2026년 강북창업지원센터 12월 창업상담 프로그램 참가자 모집 (광운대학교산학협력단)
 URL:http://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&id=179961
+END:VEVENT
+BEGIN:VEVENT
+UID:16a0087a48ffbaf69eebfc7e8988254e@benefit-hunter
+DTSTAMP:20261216T000000Z
+DTSTART;VALUE=DATE:20261216
+SUMMARY:[마감] 2026 GIPA 스마트테크 사업 성과공유회 개최 (고양산업진흥원)
+URL:http://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&id=179974
 END:VEVENT
 BEGIN:VEVENT
 UID:9ce3a19da5a49d3b8f9e35c2e58c141c@benefit-hunter
