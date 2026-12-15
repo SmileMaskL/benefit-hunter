@@ -1,10 +1,12 @@
 <?xml version='1.0' encoding='utf-8'?>
-<rss version="2.0">
+<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
   <channel>
     <title>지원금헌터 · 하루 한 번</title>
     <link>https://smilemaskl.github.io/benefit-hunter/</link>
     <description>발행일마다 지원사업 공고를 한 편으로 모아 전합니다.</description>
     <language>ko-KR</language>
+    <atom:link rel="self" href="https://smilemaskl.github.io/benefit-hunter/daily.xml" type="application/rss+xml" />
+    <atom:link rel="hub" href="https://pubsubhubbub.appspot.com/" />
     <item>
       <title>지원금헌터 2026-12-15 · 지원사업 공고 40건</title>
       <link>https://smilemaskl.github.io/benefit-hunter/archive/2026-12-15.html</link>
