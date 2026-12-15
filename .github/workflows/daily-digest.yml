@@ -11,7 +11,7 @@ on:
   workflow_dispatch:  # Actions 탭에서 수동 실행 버튼으로도 즉시 테스트 가능
     inputs:
       force:
-        description: "오늘 이미 발행했어도 다시 발행 (이메일·푸시도 다시 발송됨)"
+        description: "기존 웹 발행본만 다시 생성 (알림 재전송 금지)"
         type: boolean
         default: false
 
@@ -29,6 +29,8 @@ env:
 
 jobs:
   build-and-publish:
+    if: github.repository == 'SmileMaskL/benefit-hunter' && github.ref == 'refs/heads/main'
+    timeout-minutes: 15
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -54,24 +56,26 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: 기존 발행본의 일일 RSS와 알림 파일만 점검
+        if: steps.guard.outputs.skip == 'true'
+        run: |
+          set -euo pipefail
+          python3 automation/daily_feed.py
+          git add docs/daily.json docs/daily.xml
+          if ! git diff --cached --quiet; then
+            git config user.name "benefit-hunter-bot"
+            git config user.email "actions@users.noreply.github.com"
+            git commit -m "Restore daily subscription feed without republishing"
+            git push origin HEAD:refs/heads/main
+          fi
+
       - name: 의존성 설치
         if: steps.guard.outputs.skip != 'true'
         run: pip install -r automation/requirements.txt
 
-      - name: 구독자 명단 복원 (비공개 Secret → 로컬 CSV, 저장소엔 절대 커밋 안 됨)
-        if: steps.guard.outputs.skip != 'true'
-        env:
-          SUBSCRIBERS_CSV_B64: ${{ secrets.SUBSCRIBERS_CSV_B64 }}
-        run: |
-          if [ -n "$SUBSCRIBERS_CSV_B64" ]; then
-            echo "$SUBSCRIBERS_CSV_B64" | base64 -d > automation/subscribers.csv
-          fi
-
       - name: 오늘의 다이제스트 생성 (기업마당 + K-Startup 수집 → HTML/RSS/ICS/위젯/검색색인/사이트맵)
         if: steps.guard.outputs.skip != 'true'
         env:
-          ONESIGNAL_APP_ID: ${{ secrets.ONESIGNAL_APP_ID }}
-          SENDER_EMAIL: ${{ secrets.SENDER_EMAIL }}
           GA_MEASUREMENT_ID: ${{ vars.GA_MEASUREMENT_ID }}
           ADSENSE_CLIENT_ID: ${{ vars.ADSENSE_CLIENT_ID }}
           ADSENSE_SLOT_TOP: ${{ vars.ADSENSE_SLOT_TOP }}
@@ -92,45 +96,37 @@ jobs:
         run: python build_digest.py
         working-directory: automation
 
-      - name: 이메일 발송 (Brevo — 키/구독자 없으면 자동으로 건너뜀)
-        if: steps.guard.outputs.skip != 'true'
-        env:
-          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
-          SENDER_EMAIL: ${{ secrets.SENDER_EMAIL }}
-          SENDER_NAME: 지원금헌터
-        run: python send_email_brevo.py
-        working-directory: automation
-
-      - name: 디스코드/슬랙 웹훅 중계 (설정 없으면 자동으로 건너뜀)
-        if: steps.guard.outputs.skip != 'true'
-        env:
-          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
-          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
-        run: python notify_webhooks.py
-        working-directory: automation
-
-      - name: 브라우저 푸시 발송 (OneSignal — 설정 없으면 자동으로 건너뜀)
-        if: steps.guard.outputs.skip != 'true'
-        env:
-          ONESIGNAL_APP_ID: ${{ secrets.ONESIGNAL_APP_ID }}
-          ONESIGNAL_API_KEY: ${{ secrets.ONESIGNAL_API_KEY }}
-        run: python notify_onesignal.py
-        working-directory: automation
-
-      - name: 구독자 CSV 흔적 제거 (커밋 대상에서 완전히 제외)
-        if: steps.guard.outputs.skip != 'true'
-        run: rm -f automation/subscribers.csv
-
-      - name: 결과물(docs/) 커밋 & 푸시 → GitHub Pages 자동 반영
+      - name: 발행본 저장 후 오늘 첫 발행 여부 확인
+        id: publish
         if: steps.guard.outputs.skip != 'true'
         run: |
           git config user.name "benefit-hunter-bot"
           git config user.email "actions@users.noreply.github.com"
+          set -euo pipefail
+          d=$(TZ=Asia/Seoul date +%F)
           git add docs/ Log/
+          first=false
+          if git diff --cached --name-only --diff-filter=A -- "docs/archive/$d.html" | grep -Fxq "docs/archive/$d.html"; then
+            first=true
+          fi
           git diff --cached --quiet || git commit -m "chore: 오늘의 다이제스트 $(TZ=Asia/Seoul date +'%Y-%m-%d')"
-          git push
+          git push origin HEAD:refs/heads/main
+          if [ "$first" = true ] && [ "$(git rev-parse HEAD)" = "$(git ls-remote --refs origin refs/heads/main | cut -f1)" ]; then
+            echo "new_issue=true" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: 네이버·Bing에 즉시 색인 요청 (IndexNow — PAGES_URL 없으면 자동으로 건너뜀)
         if: steps.guard.outputs.skip != 'true'
         run: python notify_indexnow.py
         working-directory: automation
+
+      # 발송은 새 발행 경로를 실제 main에 최초로 저장한 작업만 시도한다.
+      # 기존 발행본 복원·재시도·예비 실행에서 같은 날짜의 알림을 다시 보내지 않는다.
+      - name: 수신 동의와 무료 사용을 확인한 경로 한 곳에만 알림
+        if: steps.publish.outputs.new_issue == 'true' && github.run_attempt == '1' && !inputs.force && (vars.APPROVED_FREE_ALERTS == 'discord' || vars.APPROVED_FREE_ALERTS == 'slack')
+        working-directory: automation
+        env:
+          ROUTE: ${{ vars.APPROVED_FREE_ALERTS }}
+          DISCORD_WEBHOOK_URL: ${{ vars.APPROVED_FREE_ALERTS == 'discord' && secrets.DISCORD_WEBHOOK_URL || '' }}
+          SLACK_WEBHOOK_URL: ${{ vars.APPROVED_FREE_ALERTS == 'slack' && secrets.SLACK_WEBHOOK_URL || '' }}
+        run: python issue_notice.py
