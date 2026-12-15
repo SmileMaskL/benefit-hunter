@@ -2,79 +2,79 @@ name: 지원금헌터 매일 발행
 
 on:
   schedule:
-    # 정각의 혼잡을 피하도록 월~금 한국 시간 기준 두 차례 예약한다.
-    # 실행이 밀릴 수 있어 같은 날짜의 발행본이 있으면 예비 실행은 건너뛴다.
-    # 중복된 이메일과 푸시 발송을 방지하기 위해 force 기본값은 false로 유지한다.
-    # 아래 cron은 UTC 일~목 기준이다.
-    - cron: "17 18 * * 0-4"  # KST 03:17 (월~금)
-    - cron: "37 23 * * 0-4"  # KST 08:37 (월~금) 예비
-  workflow_dispatch:  # Actions 탭에서 수동 실행 버튼으로도 즉시 테스트 가능
+    # 월~금 한국 시각. 늦게 도착한 예약은 해당 날짜와 발행 기록부터 확인한다.
+    - cron: "17 18 * * 0-4"  # 03:17
+    - cron: "37 23 * * 0-4"  # 08:37
+    - cron: "43 1 * * 1-5"   # 10:43 복구 점검
+    - cron: "23 7 * * 1-5"   # 16:23 복구 점검
+  workflow_dispatch:
     inputs:
+      verify_only:
+        description: "공개 상태만 점검 (발행·복구·외부 알림 모두 생략)"
+        type: boolean
+        default: true
       force:
-        description: "기존 웹 발행본만 다시 생성 (알림 재전송 금지)"
+        description: "점검 전용 해제 시에만 기존 웹 문서 다시 생성 (허브 재알림 금지)"
         type: boolean
         default: false
 
-# 두 예약이 겹쳐도 차례로 실행되게 한다(뒤 실행은 앞 실행이 올린 발행본을 보고 건너뜀)
 concurrency:
   group: daily-digest
   cancel-in-progress: false
 
 permissions:
-  contents: write
+  contents: read
 
 env:
-  # <계정>.github.io/<저장소명>/ 형태로 실제 값으로 바꿔서 넣을 것 (MY_SETUP_CHECKLIST.md 참고)
   PAGES_URL: ${{ vars.PAGES_URL }}
 
 jobs:
-  build-and-publish:
-    if: github.repository == 'SmileMaskL/benefit-hunter' && github.ref == 'refs/heads/main'
-    timeout-minutes: 15
+  verify-only:
+    if: github.repository == 'SmileMaskL/benefit-hunter' && github.ref == 'refs/heads/main' && (github.event.repository.visibility == 'public' || toJSON(github.event.repository.private) == 'false') && github.event_name == 'workflow_dispatch' && inputs.verify_only
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v7
         with:
-          # 대기 중 앞선 작업이 저장한 발행 기록을 포함하도록 실행 시점의 브랜치를 읽는다.
-          ref: ${{ github.ref }}
+          ref: refs/heads/main
+          persist-credentials: false
+      - name: 읽기 전용 점검
+        run: python3 automation/verify_public.py --attempts 2 --interval 15
 
-      - name: 오늘(KST) 이미 발행했는지 확인
+  build-and-publish:
+    if: github.repository == 'SmileMaskL/benefit-hunter' && github.ref == 'refs/heads/main' && (github.event.repository.visibility == 'public' || toJSON(github.event.repository.private) == 'false') && (github.event_name == 'schedule' || !inputs.verify_only)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    timeout-minutes: 15
+    outputs:
+      day: ${{ steps.guard.outputs.day }}
+      sha: ${{ steps.save.outputs.sha }}
+      first: ${{ steps.save.outputs.first }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: refs/heads/main
+
+      - name: 발행 지연과 오늘의 보관본 확인
         id: guard
         env:
+          SLOT: ${{ github.event.schedule }}
           FORCE: ${{ github.event_name == 'workflow_dispatch' && inputs.force && 'true' || 'false' }}
-        run: |
-          d=$(TZ=Asia/Seoul date +%F)
-          if [ "$FORCE" != "true" ] && [ -f "docs/archive/$d.html" ]; then
-            echo "오늘($d) 발행본이 이미 있어 건너뜁니다."
-            echo "skip=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "skip=false" >> "$GITHUB_OUTPUT"
-          fi
+        run: python3 automation/edition_guard.py
 
       - uses: actions/setup-python@v7
-        if: steps.guard.outputs.skip != 'true'
+        if: steps.guard.outputs.action == 'build'
         with:
           python-version: "3.12"
 
-      - name: 기존 발행본의 일일 RSS와 알림 파일만 점검
-        if: steps.guard.outputs.skip == 'true'
-        run: |
-          set -euo pipefail
-          python3 automation/daily_feed.py
-          git add docs/daily.json docs/daily.xml
-          if ! git diff --cached --quiet; then
-            git config user.name "benefit-hunter-bot"
-            git config user.email "actions@users.noreply.github.com"
-            git commit -m "Restore daily subscription feed without republishing"
-            git push origin HEAD:refs/heads/main
-          fi
-
       - name: 의존성 설치
-        if: steps.guard.outputs.skip != 'true'
+        if: steps.guard.outputs.action == 'build'
         run: pip install -r automation/requirements.txt
 
-      - name: 오늘의 다이제스트 생성 (기업마당 + K-Startup 수집 → HTML/RSS/ICS/위젯/검색색인/사이트맵)
-        if: steps.guard.outputs.skip != 'true'
+      - name: 오늘의 다이제스트 생성
+        if: steps.guard.outputs.action == 'build'
+        working-directory: automation
         env:
           GA_MEASUREMENT_ID: ${{ vars.GA_MEASUREMENT_ID }}
           ADSENSE_CLIENT_ID: ${{ vars.ADSENSE_CLIENT_ID }}
@@ -94,39 +94,94 @@ jobs:
           COUPANG_WIDGET_ID_TOP: ${{ vars.COUPANG_WIDGET_ID_TOP }}
           COUPANG_WIDGET_ID_BOTTOM: ${{ vars.COUPANG_WIDGET_ID_BOTTOM }}
         run: python build_digest.py
-        working-directory: automation
 
-      - name: 발행본 저장 후 오늘 첫 발행 여부 확인
-        id: publish
-        if: steps.guard.outputs.skip != 'true'
+      - name: 보관본이 있는 날에는 구독 파일만 확인 및 복구
+        if: steps.guard.outputs.action == 'inspect'
+        run: python3 automation/daily_feed.py
+
+      - name: 로컬 발행 자료 검사 후 필요한 변경만 저장
+        id: save
+        if: steps.guard.outputs.action == 'build' || steps.guard.outputs.action == 'inspect'
+        env:
+          MODE: ${{ steps.guard.outputs.action }}
+          DAY: ${{ steps.guard.outputs.day }}
         run: |
+          set -euo pipefail
+          test "$DAY" = "$(TZ=Asia/Seoul date +%F)"
+          python3 automation/verify_public.py --local-only
           git config user.name "benefit-hunter-bot"
           git config user.email "actions@users.noreply.github.com"
-          set -euo pipefail
-          d=$(TZ=Asia/Seoul date +%F)
-          git add docs/ Log/
           first=false
-          if git diff --cached --name-only --diff-filter=A -- "docs/archive/$d.html" | grep -Fxq "docs/archive/$d.html"; then
-            first=true
+          if [ "$MODE" = build ]; then
+            git add docs/ Log/
+            if git diff --cached --name-only --diff-filter=A -- "docs/archive/$DAY.html" | grep -Fxq "docs/archive/$DAY.html"; then
+              first=true
+            fi
+          else
+            git add -- docs/daily.json docs/daily.xml
           fi
-          git diff --cached --quiet || git commit -m "chore: 오늘의 다이제스트 $(TZ=Asia/Seoul date +'%Y-%m-%d')"
-          git push origin HEAD:refs/heads/main
-          if [ "$first" = true ] && [ "$(git rev-parse HEAD)" = "$(git ls-remote --refs origin refs/heads/main | cut -f1)" ]; then
-            echo "new_issue=true" >> "$GITHUB_OUTPUT"
+          if ! git diff --cached --quiet; then
+            git commit -m "지원금헌터 $DAY 발행 및 구독 파일 확인"
+            git push origin HEAD:refs/heads/main
           fi
+          here=$(git rev-parse HEAD)
+          test "$here" = "$(git ls-remote --refs origin refs/heads/main | cut -f1)"
+          echo "sha=$here" >> "$GITHUB_OUTPUT"
+          echo "first=$first" >> "$GITHUB_OUTPUT"
 
-      - name: 네이버·Bing에 즉시 색인 요청 (IndexNow — PAGES_URL 없으면 자동으로 건너뜀)
-        if: steps.guard.outputs.skip != 'true'
+      - name: 신규 발행 시에만 검색엔진 갱신
+        if: steps.save.outputs.first == 'true'
+        working-directory: automation
+        continue-on-error: true
         run: python notify_indexnow.py
-        working-directory: automation
 
-      # 발송은 새 발행 경로를 실제 main에 최초로 저장한 작업만 시도한다.
-      # 기존 발행본 복원·재시도·예비 실행에서 같은 날짜의 알림을 다시 보내지 않는다.
-      - name: 수신 동의와 무료 사용을 확인한 경로 한 곳에만 알림
-        if: steps.publish.outputs.new_issue == 'true' && github.run_attempt == '1' && !inputs.force && (vars.APPROVED_FREE_ALERTS == 'discord' || vars.APPROVED_FREE_ALERTS == 'slack')
-        working-directory: automation
+  verify-deployment:
+    needs: build-and-publish
+    if: needs.build-and-publish.outputs.sha != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.build-and-publish.outputs.sha }}
+          persist-credentials: false
+      - name: 공개 홈페이지와 보관본 및 구독 자료 대조
+        id: site
+        continue-on-error: true
+        run: python3 automation/verify_public.py --attempts 5 --interval 22
+
+      - name: 공개 지연 시 같은 커밋의 Pages만 1회 복구 요청
+        if: steps.site.outcome == 'failure'
         env:
-          ROUTE: ${{ vars.APPROVED_FREE_ALERTS }}
-          DISCORD_WEBHOOK_URL: ${{ vars.APPROVED_FREE_ALERTS == 'discord' && secrets.DISCORD_WEBHOOK_URL || '' }}
-          SLACK_WEBHOOK_URL: ${{ vars.APPROVED_FREE_ALERTS == 'slack' && secrets.SLACK_WEBHOOK_URL || '' }}
-        run: python issue_notice.py
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED: ${{ needs.build-and-publish.outputs.sha }}
+          DAY: ${{ needs.build-and-publish.outputs.day }}
+        run: |
+          set -euo pipefail
+          test "$DAY" = "$(TZ=Asia/Seoul date +%F)"
+          test "$EXPECTED" = "$(gh api repos/SmileMaskL/benefit-hunter/commits/main --jq .sha)"
+          echo "::warning::공개 파일이 아직 일치하지 않습니다. Pages 복구를 한 번만 요청합니다."
+          gh api --silent --method POST repos/SmileMaskL/benefit-hunter/pages/builds || echo "::warning::재배포 요청 미확인. 공개 상태를 다시 읽습니다."
+      - name: 복구 결과 재검사
+        if: steps.site.outcome == 'failure'
+        run: python3 automation/verify_public.py --attempts 5 --interval 25
+
+      - name: 공개 대조 완료 기록
+        id: verified
+        env:
+          DAY: ${{ needs.build-and-publish.outputs.day }}
+        run: |
+          test "$DAY" = "$(TZ=Asia/Seoul date +%F)"
+          echo "ok=true" >> "$GITHUB_OUTPUT"
+          echo "$DAY 홈페이지, 보관본, RSS, 앱 구독 파일, 브라우저 자료와 스크립트가 모두 일치합니다." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: 검증한 첫 발행에만 공개 RSS 갱신 알림
+        if: steps.verified.outputs.ok == 'true' && needs.build-and-publish.outputs.first == 'true' && github.run_attempt == '1' && !inputs.force
+        env:
+          FIRST_DAY: ${{ needs.build-and-publish.outputs.day }}
+          PUBLIC_OK: ${{ steps.verified.outputs.ok }}
+          FORCE: ${{ inputs.force && 'true' || 'false' }}
+        run: python3 automation/announce_feed.py
