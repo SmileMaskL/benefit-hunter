@@ -52,13 +52,9 @@ TOP_N = 3
 # GitHub Actions에서 `env: PAGES_URL: https://<계정>.github.io/<저장소>/` 로 넘겨주면
 # RSS/위젯의 절대경로 링크가 실제 주소로 채워진다. 안 넘기면 상대경로로 대체.
 PAGES_URL = os.environ.get("PAGES_URL", "").rstrip("/")
-ONESIGNAL_APP_ID = os.environ.get("ONESIGNAL_APP_ID", "")
-# 정보통신망법상 이메일에는 발신자 연락처 + 수신거부 방법을 밝혀야 한다.
-# 별도 시크릿을 새로 요구하지 않으려고 이미 있는 SENDER_EMAIL을 재사용한다.
-CONTACT_EMAIL = os.environ.get("SENDER_EMAIL", "")
-# 이메일보다 카카오톡을 훨씬 많이 쓴다는 피드백에 따라 구독 신청 채널을
-# 카카오톡 중심으로 바꿨다. KAKAO_ID는 "카카오톡 ID로 검색"용, KAKAO_OPENCHAT_URL은
-# 오픈채팅방을 만들면 그 초대 링크를 넣는 용도(있으면 원클릭 참여가 가능해서 더 낫다).
+# 공개 페이지는 개인 메일 주소와 외부 푸시 식별자를 사용하지 않는다.
+CONTACT_EMAIL = ""
+ONESIGNAL_APP_ID = ""
 KAKAO_ID = os.environ.get("KAKAO_ID", "")
 KAKAO_OPENCHAT_URL = os.environ.get("KAKAO_OPENCHAT_URL", "")
 
@@ -265,31 +261,30 @@ def _onesignal_snippet() -> str:
 
 
 def render_subscribe_box() -> str:
-    """구독 신청 박스. 카카오톡을 1순위로 보여준다(이메일은 회사 밖에서는
-    잘 안 쓴다는 피드백 반영) — 오픈채팅방 링크가 있으면 원클릭 참여 버튼을,
-    없으면 카카오톡 ID 검색 안내를 보여준다. 이메일은 보조 수단으로 유지한다.
-    """
-    if KAKAO_OPENCHAT_URL:
-        kakao_block = f"""<a class="btn-primary" href="{escape(KAKAO_OPENCHAT_URL)}" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none;margin-bottom:8px">💬 카카오톡 오픈채팅방 바로 참여하기</a>
-    <p style="margin:4px 0 0">참여하면 매일 아침 이 방에 오늘의 다이제스트가 올라옵니다.</p>"""
-    elif KAKAO_ID:
-        kakao_block = f"""카카오톡에서 <strong>ID로 검색 → {escape(KAKAO_ID)}</strong> 추가 후
-    "구독신청"이라고 메시지 보내주시면 등록해드립니다."""
-    else:
-        kakao_block = "(운영자가 카카오톡 연락처를 아직 설정하지 않았습니다)"
+    """브라우저 알림과 구독자 직접 신청용 RSS. 수신자 정보는 받지 않는다."""
+    chat = ('<a href="{}" target="_blank" rel="noopener noreferrer" style="font-size:.92rem;text-decoration:underline">카카오톡 오픈채팅 참여</a>'.format(escape(KAKAO_OPENCHAT_URL))
+            if KAKAO_OPENCHAT_URL.startswith("https://open.kakao.com/") else "")
+    return """<section class="subscribe-box" aria-labelledby="bh-alert-title" style="text-align:left;padding:1.2rem;line-height:1.65">
+  <strong id="bh-alert-title" style="font-size:1.1rem">새 공고를 하루 한 번 모아 보세요</strong>
+  <p style="margin:5px 0 12px">평일 새 글이 발행되면 공고를 한 건으로 묶어 알려 드립니다. 중복 알림을 피하려면 한 가지 방법만 선택하세요.</p>
+  <div style="display:flex;align-items:center;flex-wrap:wrap;gap:10px">
+    <button id="bh-alert-button" type="button" class="btn-primary" style="font:inherit;cursor:pointer;min-height:44px">이 브라우저에서 알림 켜기</button>
+    __CHAT__
+  </div>
+  <p id="bh-alert-status" aria-live="polite" style="margin:8px 0 0;font-size:.9rem"></p>
+  <p style="margin:4px 0 9px;font-size:.88rem">이 사이트를 열어 둔 브라우저에서만 작동합니다. 이 기기에 알림 설정과 발행일을 저장합니다. 사이트 데이터를 지우면 설정과 기록이 초기화됩니다.</p>
+  <details style="border-top:1px solid currentColor;padding-top:8px">
+    <summary style="cursor:pointer;font-weight:600">이메일로 받기 · RSS 구독하기</summary>
+    <p style="margin:.6em 0">사이트를 닫아도 소식을 받으려면 아래 주소를 RSS 앱이나 이메일 구독 서비스에 한 번 등록하세요.</p>
+    <label for="bh-feed-url" style="font-size:.9rem">하루 한 건 RSS 주소</label>
+    <input id="bh-feed-url" type="text" readonly value="https://smilemaskl.github.io/benefit-hunter/daily.xml" style="box-sizing:border-box;width:100%;border:1px solid #8796a8;border-radius:6px;background:#fff;color:#142c43;font:inherit;padding:8px;margin:.25em 0">
+    <p style="margin:.55em 0"><button type="button" id="bh-feed-copy" hidden style="font:inherit;cursor:pointer;min-height:40px;border:1px solid #365577;background:#fff;color:#14375b;border-radius:6px;padding:6px 12px">주소 복사</button> <a target="_blank" rel="noopener noreferrer" href="https://blogtrottr.com/">Blogtrottr에서 이메일 구독</a> · <a href="/benefit-hunter/daily.xml">RSS 열기</a></p>
+    <p style="font-size:.9rem;margin:0">Blogtrottr의 Feed URL 칸에 위 주소를 붙여 넣고 본인 이메일을 입력하세요. Schedule에서 As soon as possible을 선택하고 Feed Me를 누른 뒤 확인 메일에서 신청을 마치세요. 광고가 포함된 Free 옵션은 무료입니다. 받은 메일 하단에서 구독을 해지할 수 있습니다. 지원금헌터는 이 과정에서 이메일 주소를 받지 않습니다.</p>
+    <p style="font-size:.9rem">Slack에서 받으려면 RSS 앱이 설치된 채널에서 <code>/feed list</code>로 기존 등록을 확인하세요. 등록된 적이 없다면 <code style="overflow-wrap:anywhere">/feed subscribe https://smilemaskl.github.io/benefit-hunter/daily.xml</code>을 한 번 입력하세요.</p>
+  </details>
+</section>
+<script defer src="/benefit-hunter/daily-alert.js"></script>""".replace("__CHAT__", chat)
 
-    email_block = (
-        f'이메일도 받고 싶다면: <a href="mailto:{escape(CONTACT_EMAIL)}?subject=지원금헌터%20구독신청">{escape(CONTACT_EMAIL)}</a>로 "구독 신청"'
-        if CONTACT_EMAIL else "(이메일 구독은 아직 준비 중입니다)"
-    )
-
-    return f"""<div class="subscribe-box">
-  <strong>💬 카카오톡으로 매일 아침 새 소식 받아보기</strong>
-  <p>
-    {kakao_block}
-  </p>
-  <p style="font-size:.78rem;">{email_block}</p>
-</div>"""
 
 def nav_links(prefix: str = "") -> str:
     """상단 메뉴. prefix는 docs/ 기준 상대경로 보정값 — docs/index.html은 "",
@@ -448,6 +443,7 @@ def render_html(entries: list[dict], today: date, *, embeddable: bool = False, f
 {f'<meta property="og:image:height" content="630">' if og_image_url else ''}
 {f'<meta name="twitter:card" content="summary_large_image">' if og_image_url else ''}
 {f'<meta name="twitter:image" content="{escape(og_image_url)}">' if og_image_url else ''}
+<link rel="alternate" type="application/rss+xml" title="지원금헌터 하루 한 건" href="{p}daily.xml">
 <link rel="alternate" type="application/rss+xml" title="지원금헌터 RSS" href="{p}feed.xml">
 {json_ld}""" if not for_email else ""
     subscribe_html = "" if (for_email or embeddable) else render_subscribe_box()
@@ -917,6 +913,10 @@ def main() -> None:
         f.write(render_ics(entries))
 
     update_search_index(entries, today)
+
+    # 일일 RSS는 모든 날짜별 파일을 만든 뒤에만 갱신한다.
+    from daily_feed import publish as publish_daily
+    print("[daily_feed]", publish_daily())
 
     # 유료 구독자 맞춤 필터링(send_email_brevo.py)이 재사용할 원본 구조화 데이터.
     # date는 JSON으로 못 담으니 문자열로 바꿔서 저장한다.
