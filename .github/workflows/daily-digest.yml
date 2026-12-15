@@ -40,6 +40,24 @@ jobs:
           persist-credentials: false
       - name: 읽기 전용 점검
         run: python3 automation/verify_public.py --attempts 2 --interval 15
+      - name: 디스코드 구독 채널 연결 확인 (조회 전용)
+        if: vars.BENEFIT_DISCORD_ENABLED == 'true' && github.event_name == 'workflow_dispatch' && inputs.verify_only
+        env:
+          BENEFIT_DISCORD_WEBHOOK_URL: ${{ secrets.BENEFIT_DISCORD_WEBHOOK_URL }}
+        run: |
+          python3 -I -S -B - <<'PY'
+          import os, runpy
+          check = runpy.run_path('automation/discord_digest.py', run_name='preflight')
+          target = check['ENDPOINT'].fullmatch(os.environ.pop('BENEFIT_DISCORD_WEBHOOK_URL', ''))
+          try:
+              ok = bool(target and check['_target_matches'](target[1], target[2]))
+          except Exception:
+              ok = False
+          if not ok:
+              raise SystemExit('공지 채널 연결 미확인. 메시지를 보내지 않았습니다.')
+          print('지원금헌터 공개 서버와 공지 채널 일치 확인. 메시지 발송 없음.')
+          PY
+          echo "지원금헌터 공개 서버와 공지 채널 일치 확인. 메시지 발송 없음." >> "$GITHUB_STEP_SUMMARY"
 
   build-and-publish:
     if: github.repository == 'SmileMaskL/benefit-hunter' && github.ref == 'refs/heads/main' && (github.event.repository.visibility == 'public' || toJSON(github.event.repository.private) == 'false') && (github.event_name == 'schedule' || !inputs.verify_only)
@@ -237,7 +255,6 @@ jobs:
           fi
       - name: 디스코드 공지 전용 채널에 날짜와 건수 및 공개 링크만 전달
         if: steps.once.outputs.ok == 'true'
-        continue-on-error: true
         env:
           BENEFIT_DISCORD_ENABLED: ${{ vars.BENEFIT_DISCORD_ENABLED }}
           BENEFIT_DISCORD_WEBHOOK_URL: ${{ secrets.BENEFIT_DISCORD_WEBHOOK_URL }}
