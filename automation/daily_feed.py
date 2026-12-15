@@ -93,6 +93,10 @@ def _rss(issue):
     ET.SubElement(channel, "link").text = BASE + "/"
     ET.SubElement(channel, "description").text = "발행일마다 지원사업 공고를 한 편으로 모아 전합니다."
     ET.SubElement(channel, "language").text = "ko-KR"
+    atom = "http://www.w3.org/2005/Atom"
+    ET.register_namespace("atom", atom)
+    ET.SubElement(channel, "{"+atom+"}link", rel="self", href=BASE+"/daily.xml", type="application/rss+xml")
+    ET.SubElement(channel, "{"+atom+"}link", rel="hub", href="https://pubsubhubbub.appspot.com/")
     item = ET.SubElement(channel, "item")
     ET.SubElement(item, "title").text = issue["title"]
     ET.SubElement(item, "link").text = issue["link"]
