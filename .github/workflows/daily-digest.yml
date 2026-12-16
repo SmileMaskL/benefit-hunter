@@ -6,6 +6,7 @@ on:
     - cron: "17 18 * * 0-4"  # 03:17
     - cron: "37 23 * * 0-4"  # 08:37
     - cron: "43 1 * * 1-5"   # 10:43 복구 점검
+    - cron: "11 4 * * 1-5"   # 13:11 복구 점검
     - cron: "23 7 * * 1-5"   # 16:23 복구 점검
   workflow_dispatch:
     inputs:
@@ -122,6 +123,7 @@ jobs:
         if: steps.guard.outputs.action == 'build' || steps.guard.outputs.action == 'inspect'
         env:
           MODE: ${{ steps.guard.outputs.action }}
+          OPT_IN: ${{ vars.BENEFIT_DISCORD_ENABLED == 'true' && github.event_name == 'schedule' && github.run_attempt == '1' && !inputs.force && 'true' || 'false' }}
           DAY: ${{ steps.guard.outputs.day }}
         run: |
           set -euo pipefail
@@ -139,7 +141,12 @@ jobs:
             git add -- docs/daily.json docs/daily.xml
           fi
           if ! git diff --cached --quiet; then
-            git commit -m "지원금헌터 $DAY 발행 및 구독 파일 확인"
+            subject="지원금헌터 $DAY 발행 및 구독 파일 확인"
+            if [ "$first" = true ] && [ "$OPT_IN" = true ]; then
+              git commit -m "$subject" -m "Benefit-Notice-V1: $DAY $GITHUB_RUN_ID"
+            else
+              git commit -m "$subject"
+            fi
             git push origin HEAD:refs/heads/main
           fi
           here=$(git rev-parse HEAD)
@@ -216,13 +223,13 @@ jobs:
       vars.BENEFIT_DISCORD_ENABLED == 'true' &&
       needs.build-and-publish.result == 'success' &&
       needs.verify-deployment.result == 'success' &&
-      needs.build-and-publish.outputs.first == 'true' &&
       needs.build-and-publish.outputs.sha != '' &&
       needs.verify-deployment.outputs.public_ok == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
-      contents: read
+      contents: write  # 최초 전송 직전 날짜별 경량 태그 하나만 생성
+      actions: read    # 최초 발행 run의 예약·저장소·브랜치 검증
     steps:
       - uses: actions/checkout@v7
         with:
@@ -235,7 +242,7 @@ jobs:
             /automation/discord_digest.py
             /docs/daily.json
             /docs/archive/${{ needs.build-and-publish.outputs.day }}.html
-      - name: 오늘 보관본이 현재 커밋에서 처음 추가됐는지 확인
+      - name: 당일 최초 정규 발행 이력 확인 (이전 버전·수동·강제 발행 제외)
         id: once
         env:
           DAY: ${{ needs.build-and-publish.outputs.day }}
@@ -248,18 +255,35 @@ jobs:
           file="docs/archive/$DAY.html"
           test -s "$file"
           additions=$(git log --full-history --no-renames --diff-filter=A --format=%H HEAD -- "$file")
-          if [ "$additions" = "$EXPECTED" ]; then
-            echo "ok=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "::warning::이전 발행 또는 복구 이력이 있어 디스코드 공지를 생략합니다."
+          if [[ "$additions" =~ ^[a-f0-9]{40}$ ]] &&
+             [ "$(git log -1 --format=%H HEAD -- "$file")" = "$additions" ] &&
+             [ "$(git show -s --format='%an|%ae|%cn|%ce' "$additions")" = 'benefit-hunter-bot|actions@users.noreply.github.com|benefit-hunter-bot|actions@users.noreply.github.com' ] &&
+             [ "$(TZ=Asia/Seoul git show -s --format=%cd --date=format-local:%F "$additions")" = "$DAY" ]; then
+            body=$(git show -s --format=%B "$additions")
+            run=$(printf '%s\n' "$body" | tail -1 | cut -d' ' -f3)
+            parent=$(git show -s --format=%P "$additions")
+            marker=$(printf '지원금헌터 %s 발행 및 구독 파일 확인\n\nBenefit-Notice-V1: %s %s' "$DAY" "$DAY" "$run")
+            if [[ "$parent" =~ ^[a-f0-9]{40}$ && "$run" =~ ^[1-9][0-9]{0,19}$ ]] && [ "$body" = "$marker" ]; then
+              git diff --quiet "$parent" "$additions" -- . ':(exclude)docs/**' ':(exclude)Log/**'
+              echo "producer=$run" >> "$GITHUB_OUTPUT"
+              echo "parent=$parent" >> "$GITHUB_OUTPUT"
+              echo "edition=$additions" >> "$GITHUB_OUTPUT"
+              echo "ok=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
           fi
+          echo "오늘의 정규 발행 근거가 없어 공지를 생략합니다."
       - name: 디스코드 공지 전용 채널에 날짜와 건수 및 공개 링크만 전달
         if: steps.once.outputs.ok == 'true'
         env:
           BENEFIT_DISCORD_ENABLED: ${{ vars.BENEFIT_DISCORD_ENABLED }}
           BENEFIT_DISCORD_WEBHOOK_URL: ${{ secrets.BENEFIT_DISCORD_WEBHOOK_URL }}
           FIRST_DAY: ${{ needs.build-and-publish.outputs.day }}
-          FIRST_PUBLICATION: ${{ needs.build-and-publish.outputs.first }}
+          PRODUCER_RUN: ${{ steps.once.outputs.producer }}
+          PRODUCER_PARENT: ${{ steps.once.outputs.parent }}
+          EDITION_SHA: ${{ steps.once.outputs.edition }}
+          VERIFIED_MAIN: ${{ needs.build-and-publish.outputs.sha }}
+          NOTICE_TOKEN: ${{ github.token }}
           PUBLIC_OK: ${{ needs.verify-deployment.outputs.public_ok }}
           PUBLIC_REPO: ${{ (github.event.repository.visibility == 'public' || toJSON(github.event.repository.private) == 'false') && 'true' || 'false' }}
           FORCE: ${{ inputs.force && 'true' || 'false' }}

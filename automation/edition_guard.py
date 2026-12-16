@@ -6,7 +6,8 @@ from pathlib import Path
 KST = timezone(timedelta(hours=9))
 ROOT = Path(__file__).resolve().parent.parent
 SLOTS = {"17 18 * * 0-4": 3*60+17, "37 23 * * 0-4": 8*60+37,
-         "43 1 * * 1-5": 10*60+43, "23 7 * * 1-5": 16*60+23}
+         "43 1 * * 1-5": 10*60+43, "11 4 * * 1-5": 13*60+11,
+         "23 7 * * 1-5": 16*60+23}
 
 
 def choose(now, slot, exists, force=False):

@@ -38,7 +38,6 @@ def eligible(env, day):
         "GITHUB_RUN_ATTEMPT": "1",
         "RUNNER_ENVIRONMENT": "github-hosted",
         "FIRST_DAY": day,
-        "FIRST_PUBLICATION": "true",
         "PUBLIC_OK": "true",
         "PUBLIC_REPO": "true",
         "FORCE": "false",
@@ -121,8 +120,84 @@ def _post(route, webhook_id, body):
             and re.fullmatch(SNOWFLAKE, message["id"]) is not None)
 
 
+def _github(token, suffix, create=None):
+    """Fixed origin, bounded response, no redirect, credential logging or retries."""
+    con = HTTPSConnection("api.github.com", timeout=10)
+    try:
+        headers = {"Accept": "application/vnd.github+json", "User-Agent": "BenefitHunterDaily/2",
+                   "Authorization": "Bearer " + token, "Cache-Control": "no-cache",
+                   "Accept-Encoding": "identity", "Connection": "close"}
+        body = None
+        if create is not None:
+            if suffix != "/git/refs":
+                raise ValueError("invalid claim")
+            headers["Content-Type"] = "application/json"
+            body = json.dumps(create).encode()
+        con.request("POST" if body else "GET", "/repos/" + REPO + suffix, body=body, headers=headers)
+        response = con.getresponse()
+        if response.status not in (200, 201, 404) or response.headers.get_content_type() != "application/json":
+            raise ValueError("GitHub verification unavailable")
+        raw = response.read(262145)
+        if len(raw) > 262144:
+            raise ValueError("oversized response")
+        obj = json.loads(raw.decode(), object_pairs_hook=_unique_object)
+        if not isinstance(obj, dict):
+            raise ValueError("unexpected response")
+        return response.status, obj
+    finally:
+        con.close()
+
+
+def _claim(env, day, hook):
+    # This tag is a durable attempt marker, never proof of delivery. Do not delete
+    # it on a timeout. GitHub CREATE ref (not update) is the cross-run exclusion.
+    token = env.get("NOTICE_TOKEN")
+    run = env.get("PRODUCER_RUN", "")
+    parent = env.get("PRODUCER_PARENT", "")
+    edition = env.get("EDITION_SHA", "")
+    expected = env.get("VERIFIED_MAIN", "")
+    if (not token or not re.fullmatch(r"[1-9][0-9]{0,19}", run)
+            or not all(re.fullmatch("[0-9a-f]{40}", s) for s in (parent, edition, expected))
+            or datetime.fromisoformat(day).weekday() >= 5):
+        return "withheld"
+    tag = "tags/benefit-notice-" + day
+    status, _ = _github(token, "/git/ref/" + tag)
+    if status == 200:
+        return "duplicate"
+    if status != 404:
+        return "withheld"
+    status, repo = _github(token, "")
+    if not (status == 200 and repo.get("full_name") == REPO and repo.get("private") is False
+            and repo.get("visibility") == "public" and repo.get("default_branch") == "main"
+            and repo.get("archived") is False and repo.get("disabled") is False):
+        return "withheld"
+    status, origin = _github(token, "/actions/runs/" + run)
+    if not (status == 200 and str(origin.get("id")) == run and origin.get("event") == "schedule"
+            and origin.get("head_branch") == "main" and origin.get("head_sha") == parent
+            and origin.get("path") == ".github/workflows/daily-digest.yml"
+            and origin.get("run_attempt") == 1
+            and origin.get("repository", {}).get("full_name") == REPO
+            and origin.get("head_repository", {}).get("full_name") == REPO
+            and datetime.fromisoformat(origin["created_at"].replace("Z", "+00:00"))
+            .astimezone(KST).date().isoformat() == day):
+        return "withheld"
+    if not _target_matches(hook[1], hook[2]):
+        return "withheld"
+    status, head = _github(token, "/git/ref/heads/main")
+    if not (status == 200 and head.get("ref") == "refs/heads/main"
+            and head.get("object", {}).get("sha") == expected and kst_day() == day):
+        return "withheld"
+    ref = "refs/" + tag
+    status, claim = _github(token, "/git/refs", {"ref": ref, "sha": edition})
+    if (status != 201 or claim.get("ref") != ref
+            or claim.get("object", {}).get("sha") != edition
+            or claim.get("object", {}).get("type") != "commit"):
+        return "withheld"
+    return "claimed"
+
+
 def run(env, docs=None):
-    """The workflow verifies the first Git addition across runs. Claim once within this runner."""
+    """One eligible edition, one permanent claim, at most one Discord POST."""
     if env.get("BENEFIT_DISCORD_ENABLED") != "true":
         return "disabled"
     started = False
@@ -144,7 +219,8 @@ def run(env, docs=None):
                 return "withheld"
         if archive.stat().st_size == 0 or source.stat().st_size > 65536:
             return "withheld"
-        body = payload(json.loads(source.read_text(encoding="utf-8-sig")), day)
+        body = payload(json.loads(source.read_text(encoding="utf-8-sig"),
+                                  object_pairs_hook=_unique_object), day)
         directory = Path(env["RUNNER_TEMP"])
         if not directory.is_absolute() or not directory.is_dir():
             return "withheld"
@@ -158,7 +234,10 @@ def run(env, docs=None):
             return "duplicate"
         if kst_day() != day:
             return "withheld"
-        if not _target_matches(matched[1], matched[2]) or kst_day() != day:
+        result = _claim(env, day, matched)
+        if result != "claimed":
+            return result
+        if kst_day() != day:
             return "withheld"
         started = True
         return "accepted" if _post(matched[1], matched[2], body) else "uncertain"
@@ -172,7 +251,7 @@ def main():
     messages = {
         "disabled": "디스코드 공지가 꺼져 있거나 설정되지 않았습니다.",
         "withheld": "::warning::신규 공개 조건 또는 공지 서버와 채널을 확인할 수 없어 디스코드 전송을 생략했습니다.",
-        "duplicate": "이번 실행에서 이미 처리한 공지이므로 다시 보내지 않습니다.",
+        "duplicate": "오늘 공지 시도 기록이 남아 있어 다시 보내지 않습니다. 발송 성공 여부는 별도 확인하세요.",
         "accepted": "디스코드에서 공개 공지 메시지 생성을 확인했습니다.",
         "uncertain": "::warning::디스코드 메시지 생성 미확인. 중복 방지를 위해 재전송하지 않습니다.",
     }
