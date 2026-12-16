@@ -84,13 +84,13 @@ ADSENSE_SLOTS = {
 # 제휴 마케팅(쿠팡파트너스, 금융상품 비교 등) 배너 — 애드센스와 같은 철학:
 # 실제 제휴 링크가 생기기 전까지는 조용히 숨어있고, 값이 채워지면 자동으로
 # 나타난다. MONETIZATION_HOWTO.md 경로 B 참고.
-AFFILIATE_BANNER_URL = os.environ.get("AFFILIATE_BANNER_URL", "")
+AFFILIATE_BANNER_URL = ""  # BH-AFFILIATE-PAUSED
 AFFILIATE_BANNER_TEXT = os.environ.get("AFFILIATE_BANNER_TEXT", "")
 # 쿠팡파트너스 자동 노출 위젯(클릭 없이 상품이 바로 보이는 캐러셀).
 # partners.coupang.com → 배너 관리 → 위젯 만들기에서 발급받은 값을
 # COUPANG_TRACKING_CODE / COUPANG_WIDGET_ID_TOP / COUPANG_WIDGET_ID_BOTTOM로
 # 등록하면 다음 자동 발행부터 본문 상단·하단에 실제 상품이 자동 표시된다.
-COUPANG_TRACKING_CODE = os.environ.get("COUPANG_TRACKING_CODE", "")
+COUPANG_TRACKING_CODE = ""  # BH-AFFILIATE-PAUSED
 COUPANG_WIDGET_IDS = {
     "top": os.environ.get("COUPANG_WIDGET_ID_TOP", ""),
     "bottom": os.environ.get("COUPANG_WIDGET_ID_BOTTOM", ""),
