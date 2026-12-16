@@ -15,7 +15,17 @@ def choose(now, slot, exists, force=False):
     if slot:
         if slot not in SLOTS:
             raise ValueError("unrecognized schedule")
-        if now.weekday() > 4 or minutes < SLOTS[slot] or minutes >= 23*60+45:
+        # A delayed prior slot can arrive before its next occurrence. Only
+        # recover a missing KST edition after the morning recovery window.
+        recover_today = (
+            not exists and not force
+            and SLOTS["43 1 * * 1-5"] <= minutes < SLOTS[slot]
+            and os.environ.get("GITHUB_EVENT_NAME") == "schedule"
+            and os.environ.get("GITHUB_RUN_ATTEMPT") == "1"
+            and os.environ.get("GITHUB_REPOSITORY") == "SmileMaskL/benefit-hunter"
+            and os.environ.get("GITHUB_REF") == "refs/heads/main"
+        )
+        if now.weekday() > 4 or minutes >= 23*60+45 or (minutes < SLOTS[slot] and not recover_today):
             return "defer", False, "평일 발행 시간 밖에 도착한 예약을 건너뜁니다."
         force = False
     late = not exists and minutes >= SLOTS["17 18 * * 0-4"] + 30
