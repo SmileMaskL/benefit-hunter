@@ -1,4 +1,5 @@
 name: 지원금헌터 매일 발행
+run-name: ${{ github.event_name == 'workflow_dispatch' && inputs.recovery_day != '' && !inputs.force && !inputs.verify_only && format('Benefit Hunter recovery {0}', inputs.recovery_day) || '지원금헌터 매일 발행' }}
 
 on:
   schedule:
@@ -18,6 +19,11 @@ on:
         description: "점검 전용 해제 시에만 기존 웹 문서 다시 생성 (허브 재알림 금지)"
         type: boolean
         default: false
+      recovery_day:
+        description: "소유자 전용 누락 복구. 평소에는 비워 두세요. 한국 날짜 YYYY-MM-DD"
+        type: string
+        required: false
+        default: ""
 
 concurrency:
   group: daily-digest
@@ -74,13 +80,61 @@ jobs:
       - uses: actions/checkout@v7
         with:
           ref: refs/heads/main
+          fetch-depth: ${{ inputs.recovery_day != '' && '0' || '1' }}
 
       - name: 발행 지연과 오늘의 보관본 확인
         id: guard
         env:
           SLOT: ${{ github.event.schedule }}
           FORCE: ${{ github.event_name == 'workflow_dispatch' && inputs.force && 'true' || 'false' }}
-        run: python3 automation/edition_guard.py
+          RECOVERY_DAY: ${{ inputs.recovery_day }}
+          OPTED_IN: ${{ vars.BENEFIT_DISCORD_ENABLED }}
+        run: |
+          set -euo pipefail
+          if [ -n "$RECOVERY_DAY" ]; then
+            export TZ=Asia/Seoul
+            test "$GITHUB_EVENT_NAME" = workflow_dispatch
+            test "$GITHUB_REPOSITORY" = SmileMaskL/benefit-hunter
+            test "$GITHUB_REF" = refs/heads/main
+            test "$GITHUB_ACTOR" = SmileMaskL
+            test "$GITHUB_TRIGGERING_ACTOR" = SmileMaskL
+            test "$GITHUB_RUN_ATTEMPT" = 1
+            test "$FORCE" = false
+            test "$OPTED_IN" = true
+            test "$RECOVERY_DAY" = "$(date +%F)"
+            test "$(date +%u)" -le 5
+            now=$(date +%H%M)
+            if [[ "$now" < "1043" || "$now" > "2344" ]]; then exit 1; fi
+            file="docs/archive/$RECOVERY_DAY.html"
+            test "$(git rev-parse --is-shallow-repository)" = false
+            prior=$(git log -1 --format=%H -- "$file")
+            claim=$(git ls-remote --refs origin "refs/tags/benefit-notice-$RECOVERY_DAY")
+            if [ -e "$file" ] || [ -n "$prior" ] || [ -n "$claim" ]; then
+              echo "기존 발행 또는 공지 시도 기록이 있어 별도 복구를 건너뜁니다." >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+            test "$(git ls-remote --refs origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
+            echo "recovery=true" >> "$GITHUB_OUTPUT"
+          fi
+          python3 automation/edition_guard.py
+
+      - name: 복구 발행 전 공개 공지 채널 확인 (읽기 전용)
+        if: steps.guard.outputs.recovery == 'true' && steps.guard.outputs.action == 'build'
+        env:
+          BENEFIT_DISCORD_WEBHOOK_URL: ${{ secrets.BENEFIT_DISCORD_WEBHOOK_URL }}
+        run: |
+          python3 -I -S -B - <<'PY'
+          import os, runpy
+          check = runpy.run_path('automation/discord_digest.py', run_name='preflight')
+          target = check['ENDPOINT'].fullmatch(os.environ.pop('BENEFIT_DISCORD_WEBHOOK_URL', ''))
+          try:
+              ok = bool(target and check['_target_matches'](target[1], target[2]))
+          except Exception:
+              ok = False
+          if not ok:
+              raise SystemExit('공지 채널 확인 실패로 별도 복구를 중단했습니다.')
+          PY
 
       - uses: actions/setup-python@v7
         if: steps.guard.outputs.action == 'build'
@@ -123,23 +177,38 @@ jobs:
         if: steps.guard.outputs.action == 'build' || steps.guard.outputs.action == 'inspect'
         env:
           MODE: ${{ steps.guard.outputs.action }}
-          OPT_IN: ${{ vars.BENEFIT_DISCORD_ENABLED == 'true' && github.event_name == 'schedule' && github.run_attempt == '1' && !inputs.force && 'true' || 'false' }}
+          OPT_IN: ${{ vars.BENEFIT_DISCORD_ENABLED == 'true' && (github.event_name == 'schedule' || steps.guard.outputs.recovery == 'true') && github.run_attempt == '1' && !inputs.force && 'true' || 'false' }}
+          RECOVERY_DAY: ${{ inputs.recovery_day }}
           DAY: ${{ steps.guard.outputs.day }}
         run: |
           set -euo pipefail
           test "$DAY" = "$(TZ=Asia/Seoul date +%F)"
+          if [ -n "$RECOVERY_DAY" ]; then
+            test "$DAY" = "$RECOVERY_DAY"
+            test "$MODE" = build
+            test "$OPT_IN" = true
+            test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+            claim=$(git ls-remote --refs origin "refs/tags/benefit-notice-$DAY")
+            test -z "$claim"
+          fi
           python3 automation/verify_public.py --local-only
           git config user.name "benefit-hunter-bot"
           git config user.email "actions@users.noreply.github.com"
           first=false
           if [ "$MODE" = build ]; then
-            git add docs/ Log/
+            if [ -n "$RECOVERY_DAY" ]; then
+              git add -- docs/ ':(exclude,glob)docs/archive/????-??-??.html'
+              git add -- "docs/archive/$DAY.html"
+            else
+              git add docs/ Log/
+            fi
             if git diff --cached --name-only --diff-filter=A -- "docs/archive/$DAY.html" | grep -Fxq "docs/archive/$DAY.html"; then
               first=true
             fi
           else
             git add -- docs/daily.json docs/daily.xml
           fi
+          if [ -n "$RECOVERY_DAY" ]; then test "$first" = true; fi
           if ! git diff --cached --quiet; then
             subject="지원금헌터 $DAY 발행 및 구독 파일 확인"
             if [ "$first" = true ] && [ "$OPT_IN" = true ]; then
@@ -219,7 +288,12 @@ jobs:
       github.repository == 'SmileMaskL/benefit-hunter' &&
       github.ref == 'refs/heads/main' &&
       (github.event.repository.visibility == 'public' || toJSON(github.event.repository.private) == 'false') &&
-      github.event_name == 'schedule' && github.run_attempt == '1' && !inputs.force &&
+      (github.event_name == 'schedule' ||
+       (github.event_name == 'workflow_dispatch' && github.actor == 'SmileMaskL' &&
+        github.triggering_actor == 'SmileMaskL' && inputs.recovery_day != '' &&
+        inputs.recovery_day == needs.build-and-publish.outputs.day &&
+        needs.build-and-publish.outputs.first == 'true' && !inputs.verify_only)) &&
+      github.run_attempt == '1' && !inputs.force &&
       vars.BENEFIT_DISCORD_ENABLED == 'true' &&
       needs.build-and-publish.result == 'success' &&
       needs.verify-deployment.result == 'success' &&
@@ -279,6 +353,7 @@ jobs:
           BENEFIT_DISCORD_ENABLED: ${{ vars.BENEFIT_DISCORD_ENABLED }}
           BENEFIT_DISCORD_WEBHOOK_URL: ${{ secrets.BENEFIT_DISCORD_WEBHOOK_URL }}
           FIRST_DAY: ${{ needs.build-and-publish.outputs.day }}
+          RECOVERY_DAY: ${{ inputs.recovery_day }}
           PRODUCER_RUN: ${{ steps.once.outputs.producer }}
           PRODUCER_PARENT: ${{ steps.once.outputs.parent }}
           EDITION_SHA: ${{ steps.once.outputs.edition }}

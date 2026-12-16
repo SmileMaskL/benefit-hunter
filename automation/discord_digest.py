@@ -1,4 +1,4 @@
-"""One scheduled, opt-in public announcement. No subscriber data or other destinations."""
+"""One opt-in public announcement for a schedule or verified owner recovery."""
 from __future__ import annotations
 
 from datetime import datetime, timedelta, timezone
@@ -14,6 +14,7 @@ DOCS = Path(__file__).resolve().parent.parent / "docs"
 BASE = "https://smilemaskl.github.io/benefit-hunter/"
 KST = timezone(timedelta(hours=9))
 REPO = "SmileMaskL/benefit-hunter"
+OWNER = "SmileMaskL"
 SECRET_NAME = "BENEFIT_DISCORD_WEBHOOK_URL"
 # The public announcements destination is independent of the secret URL.
 # Never infer these values from the webhook or the public digest.
@@ -34,7 +35,6 @@ def eligible(env, day):
         "BENEFIT_DISCORD_ENABLED": "true",
         "GITHUB_ACTIONS": "true",
         "GITHUB_REF": "refs/heads/main",
-        "GITHUB_EVENT_NAME": "schedule",
         "GITHUB_RUN_ATTEMPT": "1",
         "RUNNER_ENVIRONMENT": "github-hosted",
         "FIRST_DAY": day,
@@ -43,8 +43,30 @@ def eligible(env, day):
         "FORCE": "false",
         "ARCHIVE_ADDED_ONCE": "true",
     }
-    return (env.get("GITHUB_REPOSITORY", "").casefold() == REPO.casefold()
-            and all(env.get(key) == expected for key, expected in required.items()))
+    if (env.get("GITHUB_REPOSITORY", "").casefold() != REPO.casefold()
+            or not all(env.get(key) == expected for key, expected in required.items())):
+        return False
+    if env.get("GITHUB_EVENT_NAME") == "schedule":
+        return True
+    # A dispatch may only announce the edition created by its own first run.
+    # The claim below independently verifies the producer through GitHub.
+    return (env.get("GITHUB_EVENT_NAME") == "workflow_dispatch"
+            and env.get("RECOVERY_DAY") == day
+            and env.get("GITHUB_ACTOR") == env.get("GITHUB_TRIGGERING_ACTOR") == OWNER
+            and env.get("PRODUCER_RUN") == env.get("GITHUB_RUN_ID", "")
+            and env.get("PRODUCER_PARENT") == env.get("GITHUB_SHA", "")
+            and env.get("VERIFIED_MAIN") == env.get("EDITION_SHA", ""))
+
+
+def _origin_allowed(origin, caller_event, day):
+    if origin.get("event") == "schedule":
+        return caller_event == "schedule"
+    # A later schedule may finish verification for a genuine owner recovery
+    # that did not claim a notice, never for an ordinary manual run.
+    return (origin.get("event") == "workflow_dispatch"
+            and origin.get("display_title") == "Benefit Hunter recovery " + day
+            and all(isinstance(origin.get(key), dict) and origin[key].get("login") == OWNER
+                    for key in ("actor", "triggering_actor")))
 
 
 def payload(issue, day):
@@ -172,7 +194,8 @@ def _claim(env, day, hook):
             and repo.get("archived") is False and repo.get("disabled") is False):
         return "withheld"
     status, origin = _github(token, "/actions/runs/" + run)
-    if not (status == 200 and str(origin.get("id")) == run and origin.get("event") == "schedule"
+    if not (status == 200 and str(origin.get("id")) == run
+            and _origin_allowed(origin, env.get("GITHUB_EVENT_NAME"), day)
             and origin.get("head_branch") == "main" and origin.get("head_sha") == parent
             and origin.get("path") == ".github/workflows/daily-digest.yml"
             and origin.get("run_attempt") == 1
