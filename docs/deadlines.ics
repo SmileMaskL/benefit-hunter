@@ -3,39 +3,11 @@ VERSION:2.0
 PRODID:-//benefit-hunter//deadlines//KO
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
-UID:9ce3a19da5a49d3b8f9e35c2e58c141c@benefit-hunter
-DTSTAMP:20261217T000000Z
-DTSTART;VALUE=DATE:20261217
-SUMMARY:[마감] 2026 AI 솔루션 세미나 - AI 트랜스포메이션 전략 ((주)오픈놀)
-URL:http://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&id=179888
-END:VEVENT
-BEGIN:VEVENT
-UID:078f6e6ee050ee1477b0530db455f49a@benefit-hunter
-DTSTAMP:20261218T000000Z
-DTSTART;VALUE=DATE:20261218
-SUMMARY:[마감] 통영시 2027년 보스턴 국제수산박람회 참가업체 모집 공고 (경상남도)
-URL:https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128430
-END:VEVENT
-BEGIN:VEVENT
 UID:1116dce9310e74b2af318f5257d227f7@benefit-hunter
 DTSTAMP:20261218T000000Z
 DTSTART;VALUE=DATE:20261218
 SUMMARY:[마감] 「벤처확인 도전기업」인증 획득 가능성 진단 평가 신청기업 모집 ((사)한국중소기업발전협회)
 URL:http://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&id=179954
-END:VEVENT
-BEGIN:VEVENT
-UID:7f734c14c699ca3a5b79d2630effe135@benefit-hunter
-DTSTAMP:20261218T000000Z
-DTSTART;VALUE=DATE:20261218
-SUMMARY:[마감] 2030 해외창업 아카데미 (재단법인 한국시장경제진흥원)
-URL:http://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&id=179893
-END:VEVENT
-BEGIN:VEVENT
-UID:a46bf9e1c568ee63b74b82880fe34e73@benefit-hunter
-DTSTAMP:20261218T000000Z
-DTSTART;VALUE=DATE:20261218
-SUMMARY:[마감] 2027년 상반기 KDB NextONE 대구 1기 스타트업 모집 (씨엔티테크(주))
-URL:http://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&id=179828
 END:VEVENT
 BEGIN:VEVENT
 UID:795698cd2b180dc60774d2d3253b0af5@benefit-hunter
@@ -52,11 +24,11 @@ SUMMARY:[마감] 2026 년 법인 이익잉여금·가지급금 정리 무료 사
 URL:http://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&id=179968
 END:VEVENT
 BEGIN:VEVENT
-UID:6327c03c89e4f111daa06631ea279b0d@benefit-hunter
+UID:945104d90fb388b4c40b0221729f8563@benefit-hunter
 DTSTAMP:20261221T000000Z
 DTSTART;VALUE=DATE:20261221
-SUMMARY:[마감] 진도군 2027년 청정 농수산물 TV홈쇼핑 방송 판매 지원사업 신청 모집 공고 (전남광주통합특별시)
-URL:https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128429
+SUMMARY:[마감] 투자·금융·경제 분야 전문가와 함께하는 서리풀 창업 모자이크 토크콘서트 ((주)오픈놀)
+URL:http://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&id=179987
 END:VEVENT
 BEGIN:VEVENT
 UID:0593bf60f5ee033d34e68ddd099ee834@benefit-hunter
@@ -66,6 +38,20 @@ SUMMARY:[마감] 2026 서울그린바이오허브(구.서울먹거리창업센�
 URL:http://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&id=179965
 END:VEVENT
 BEGIN:VEVENT
+UID:ee6c171163d5429eae707759de0f8545@benefit-hunter
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20261222
+SUMMARY:[마감] 부안군 2027년 국산 콩 가공산업화 지원사업 신청 공고 (전북특별자치도)
+URL:https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128449
+END:VEVENT
+BEGIN:VEVENT
+UID:9af4d16f5ccbc8859aa845ca9c505cee@benefit-hunter
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20261222
+SUMMARY:[마감] 김해시 제42회 국제의료기기ㆍ병원설비 전시회(KIMES 2027) 참가 기업 모집 연장 공고 (경상남도)
+URL:https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128444
+END:VEVENT
+BEGIN:VEVENT
 UID:da09e66ab869938f8971ddc054ee8b87@benefit-hunter
 DTSTAMP:20261222T000000Z
 DTSTART;VALUE=DATE:20261222
@@ -73,11 +59,11 @@ SUMMARY:[마감] 2027년 한국장학재단 창업기숙사 입주생 모집 안
 URL:http://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&id=179908
 END:VEVENT
 BEGIN:VEVENT
-UID:2161bf5e2a949c1b5f1615105e78c391@benefit-hunter
+UID:26614933bfb01fcd68611ddce3caa23d@benefit-hunter
 DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20261223
-SUMMARY:[마감] 천안시 2027년 바로셀로나 MWC 참여기업 모집 공고(글로벌 액셀러레이팅 지원사업) (충청남도)
-URL:https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128431
+SUMMARY:[마감] 2026년 2차 해외 온라인 마케팅 지원 참가기업 모집 공고(베트남권) (강원특별자치도)
+URL:https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128439
 END:VEVENT
 BEGIN:VEVENT
 UID:0139422918b1921ad1f2d6393466c4c8@benefit-hunter
@@ -87,11 +73,11 @@ SUMMARY:[마감] 2027년도 초격차 스타트업 프로젝트 기술 사업화
 URL:http://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&id=179953
 END:VEVENT
 BEGIN:VEVENT
-UID:8407049899dd0153ebedce5436bcec0e@benefit-hunter
-DTSTAMP:20261224T000000Z
-DTSTART;VALUE=DATE:20261224
-SUMMARY:[마감] 달서구 2026년 안심식당 신규업소 모집 공고 (대구광역시)
-URL:https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128417
+UID:ca6c3dd34a2b8e91004f26ea7ab5db7a@benefit-hunter
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20261223
+SUMMARY:[마감] 실패하지 않는 사업계획서 작성 전략 : PSST 구조 완전 정복(제12차 DDM 벤처스타트업 아카데미) (광운대학교산학협력단)
+URL:http://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&id=179993
 END:VEVENT
 BEGIN:VEVENT
 UID:396fa5078093958794d48299a75bba01@benefit-hunter
@@ -101,18 +87,11 @@ SUMMARY:[마감] 2027 첨단산업 스케일업 참여 희망기업 수요조사
 URL:http://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&id=179947
 END:VEVENT
 BEGIN:VEVENT
-UID:247ccd5bb8760938fc7f31d73e76d4a5@benefit-hunter
-DTSTAMP:20261227T000000Z
-DTSTART;VALUE=DATE:20261227
-SUMMARY:[마감] 2027년 일본 도쿄 K-F&B 판로 정착 및 수출 확대 수출컨소시엄 참여기업 모집 수정 공고(FOODEX JAPAN 2027 & 팝업스토어) (경상남도)
-URL:https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128424
-END:VEVENT
-BEGIN:VEVENT
-UID:46463674aef457bdb79737741d9ba0e7@benefit-hunter
+UID:2a76a485c9c6cf39824fab66cfcb9f05@benefit-hunter
 DTSTAMP:20261228T000000Z
 DTSTART;VALUE=DATE:20261228
-SUMMARY:[마감] 2027년 (예비)마을기업 모집 공고 (세종특별자치시)
-URL:https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128427
+SUMMARY:[마감] 2027. 야탑유스센터 청년성장지원『이룸』카페 초기창업팀 모집 (야탑유스센터)
+URL:http://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&id=179991
 END:VEVENT
 BEGIN:VEVENT
 UID:b9b1152308c3602b0476578511a0b3b0@benefit-hunter
@@ -129,25 +108,39 @@ SUMMARY:[마감] 2027년 1월 KICXUP 서울 입주기업 모집공고 (씨엔티
 URL:http://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&id=179977
 END:VEVENT
 BEGIN:VEVENT
-UID:adc30aca4393f1bb417ac638cd33d9b7@benefit-hunter
+UID:b15ddb44f0d3013b4185185cbec78041@benefit-hunter
+DTSTAMP:20261229T000000Z
+DTSTART;VALUE=DATE:20261229
+SUMMARY:[마감] 동국대학교 창업보육센터(서울) 신규 입주기업 모집 공고 (동국대학교창업기술본부)
+URL:http://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&id=179910
+END:VEVENT
+BEGIN:VEVENT
+UID:08e726e0ed6190e020006e0ddf738ca3@benefit-hunter
 DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20261230
-SUMMARY:[마감] 2027년 H-E-B Central Market 유통망 입점 지원 사업 공고 (농림축산식품부)
-URL:https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128422
+SUMMARY:[마감] 동작구 청석창업지원센터 공유오피스 입주기업(창업자 및 예비창업자) 모집 공고 (동작구청)
+URL:http://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&id=179997
 END:VEVENT
 BEGIN:VEVENT
-UID:8e81e63d6b8785687f5f049d10b59ff4@benefit-hunter
+UID:07c9e56e9fc347fb5711d6795e7f444f@benefit-hunter
 DTSTAMP:20261231T000000Z
 DTSTART;VALUE=DATE:20261231
-SUMMARY:[마감] 2026년 스타트업 법률 및 규제애로 해소 유공 포상 후보자 모집 공고 (중소벤처기업부)
-URL:https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128420
+SUMMARY:[마감] 2027년 마을기업 육성사업 모집 공고 (충청북도)
+URL:https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128447
 END:VEVENT
 BEGIN:VEVENT
-UID:4ee90b9d7511fd9fcf68039998fb2531@benefit-hunter
+UID:e5a7164ec21f63ac9e7bcf841c653ac6@benefit-hunter
 DTSTAMP:20261231T000000Z
 DTSTART;VALUE=DATE:20261231
-SUMMARY:[마감] 2027년 일본 도쿄 반려동물용품 전시회 (INTERPETS) 한국관 참가기업 모집 공고 (산업통상부)
-URL:https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128416
+SUMMARY:[마감] 2026년 피지컬 AI 모사ㆍ가상환경 실증 지원사업 참여기업 모집 공고 (인천광역시)
+URL:https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128438
+END:VEVENT
+BEGIN:VEVENT
+UID:e53886fa10035b21a17db746a6da5127@benefit-hunter
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20261231
+SUMMARY:[마감] 경주시 2026년 2차 청년 新골든 창업특구 조성사업 6차년도 청년참여자(팀) 추가모집 공고 (경상북도)
+URL:https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128437
 END:VEVENT
 BEGIN:VEVENT
 UID:514afac7b30ea49564ad520cc7f60554@benefit-hunter
@@ -185,20 +178,6 @@ SUMMARY:[마감] 2026년 하반기 신규 입주기업 모집 (안양대학교 �
 URL:http://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&id=179866
 END:VEVENT
 BEGIN:VEVENT
-UID:803eb6c9f7cb376a760cc544e38f1041@benefit-hunter
-DTSTAMP:20270103T000000Z
-DTSTART;VALUE=DATE:20270103
-SUMMARY:[마감] 2027년 창업혁신공간 남서부권(안양) 신규 입주기업 모집 ((재)경기도경제과학진흥원)
-URL:http://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&id=179920
-END:VEVENT
-BEGIN:VEVENT
-UID:eb73ecde68ba9f764fd8ac06f833f78e@benefit-hunter
-DTSTAMP:20270105T000000Z
-DTSTART;VALUE=DATE:20270105
-SUMMARY:[마감] 2027년 마을기업 지정 모집 공고 (전북특별자치도)
-URL:https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128426
-END:VEVENT
-BEGIN:VEVENT
 UID:29352e57eda82dd70f02528760881252@benefit-hunter
 DTSTAMP:20270105T000000Z
 DTSTART;VALUE=DATE:20270105
@@ -220,11 +199,11 @@ SUMMARY:[마감] 2026 우송대학교 AI 활용 LOCAL 창업교육 (온랩)
 URL:http://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&id=179951
 END:VEVENT
 BEGIN:VEVENT
-UID:120f0bc58c8477f0fcfec0f7c0eec195@benefit-hunter
+UID:c97104967419f2b7232013479e6bee43@benefit-hunter
 DTSTAMP:20270108T000000Z
 DTSTART;VALUE=DATE:20270108
-SUMMARY:[마감] 곡성군 2027년 공동영농 확산지원 사업자 모집 공고 (전남광주통합특별시)
-URL:https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128428
+SUMMARY:[마감] 문경시 2027년 농업현대화사업 추진계획 공고 (경상북도)
+URL:https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128448
 END:VEVENT
 BEGIN:VEVENT
 UID:b104429120f27d3cac7c4a05b743ed00@benefit-hunter
@@ -241,11 +220,46 @@ SUMMARY:[마감] ’26년 하반기 소규모 중소기업 혁신 도약(Jump-Up
 URL:http://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&id=179901
 END:VEVENT
 BEGIN:VEVENT
-UID:d23f0089bc86a583a15b2d40e8f0f1a3@benefit-hunter
-DTSTAMP:20270205T000000Z
-DTSTART;VALUE=DATE:20270205
-SUMMARY:[마감] 2027년 스마트팜 컨소시엄 해외 수주지원사업 참가기업 모집 공고 (농림축산식품부)
-URL:https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128419
+UID:eddd567f745482688a5cd53deb75a6af@benefit-hunter
+DTSTAMP:20270113T000000Z
+DTSTART;VALUE=DATE:20270113
+SUMMARY:[마감] 2026년 창업도시 프로젝트 딥테크 융합기술사업화 로드맵 프로그램 참여기업 모집 공고 (대전광역시)
+URL:https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128445
+END:VEVENT
+BEGIN:VEVENT
+UID:88463bf1d052ad17b25927e092361d52@benefit-hunter
+DTSTAMP:20270114T000000Z
+DTSTART;VALUE=DATE:20270114
+SUMMARY:[마감] 2027년 모두의 창업 프로젝트 멘토기관 모집 공고 (중소벤처기업부)
+URL:https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128450
+END:VEVENT
+BEGIN:VEVENT
+UID:6c01a9d98e45147d0943117109e6a380@benefit-hunter
+DTSTAMP:20270115T000000Z
+DTSTART;VALUE=DATE:20270115
+SUMMARY:[마감] 진주시 2027년 K-농산물 생산농가(농단) 지원사업 추진계획 공고 (경상남도)
+URL:https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128442
+END:VEVENT
+BEGIN:VEVENT
+UID:f997d6cbd6ecf156f4552480ad0255b5@benefit-hunter
+DTSTAMP:20270115T000000Z
+DTSTART;VALUE=DATE:20270115
+SUMMARY:[마감] 진주시 2027년 농산물 유통분야 지원사업 추진계획 공고 (경상남도)
+URL:https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128441
+END:VEVENT
+BEGIN:VEVENT
+UID:c10ad5ddd46f0e2ee3be3953c58fb130@benefit-hunter
+DTSTAMP:20270118T000000Z
+DTSTART;VALUE=DATE:20270118
+SUMMARY:[마감] 2028년 지역디지털기초체력지원사업 지역디지털기업성장지원 신규지원과제 모집 공고 (중소벤처기업부)
+URL:https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128440
+END:VEVENT
+BEGIN:VEVENT
+UID:acd46f95719a21e36da0bcd8cdeb85da@benefit-hunter
+DTSTAMP:20270128T000000Z
+DTSTART;VALUE=DATE:20270128
+SUMMARY:[마감] 2026년 2차 디자인어워드(해외) 출품지원 참여기업 모집 재공고 (강원특별자치도)
+URL:https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128446
 END:VEVENT
 BEGIN:VEVENT
 UID:73fa5710dcab95e44b41cc954c5848ca@benefit-hunter
@@ -253,19 +267,5 @@ DTSTAMP:20270301T000000Z
 DTSTART;VALUE=DATE:20270301
 SUMMARY:[마감] 앤틀러코리아 인셉션 프로그램 9기 모집 (앤틀러코리아)
 URL:http://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&id=179902
-END:VEVENT
-BEGIN:VEVENT
-UID:0e806c724a2d12e7b15f77c3d32b3c7d@benefit-hunter
-DTSTAMP:20270331T000000Z
-DTSTART;VALUE=DATE:20270331
-SUMMARY:[마감] 2027년 청년농산업 창업지원센터 보육생  모집 (경북대학교 상주캠퍼스)
-URL:http://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&id=179685
-END:VEVENT
-BEGIN:VEVENT
-UID:052a5f4812959bcd97e19d504e0edb3e@benefit-hunter
-DTSTAMP:20270917T000000Z
-DTSTART;VALUE=DATE:20270917
-SUMMARY:[마감] 2027년 우수조달공동상표 물품 지정계획 공고 (조달청)
-URL:https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128425
 END:VEVENT
 END:VCALENDAR
