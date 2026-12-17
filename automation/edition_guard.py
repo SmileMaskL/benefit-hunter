@@ -1,10 +1,12 @@
 """Choose only a safe action for this KST edition. Never contact a recipient."""
-from datetime import datetime, date, timedelta, timezone
+from datetime import datetime, timedelta, timezone
 import os
 from pathlib import Path
 
 KST = timezone(timedelta(hours=9))
 ROOT = Path(__file__).resolve().parent.parent
+RECOVERY_START = 3 * 60
+DAY_END = 23 * 60 + 45
 SLOTS = {"17 18 * * 0-4": 3*60+17, "37 23 * * 0-4": 8*60+37,
          "43 1 * * 1-5": 10*60+43, "11 4 * * 1-5": 13*60+11,
          "23 7 * * 1-5": 16*60+23}
@@ -15,18 +17,23 @@ def choose(now, slot, exists, force=False):
     if slot:
         if slot not in SLOTS:
             raise ValueError("unrecognized schedule")
-        # A delayed prior slot can arrive before its next occurrence. Only
-        # recover a missing KST edition after the morning recovery window.
+        # A queued cron can arrive before its next nominal time. Only an
+        # original scheduled run on main may fill today's missing edition.
+        if (not exists and os.environ.get("GITHUB_EVENT_NAME") == "schedule"
+                and os.environ.get("GITHUB_RUN_ATTEMPT", "1") != "1"):
+            return "defer", False, "예약 재실행에서는 신규 발행과 공지를 생략합니다."
         recover_today = (
             not exists and not force
-            and SLOTS["43 1 * * 1-5"] <= minutes < SLOTS[slot]
+            and RECOVERY_START <= minutes < SLOTS[slot]
             and os.environ.get("GITHUB_EVENT_NAME") == "schedule"
             and os.environ.get("GITHUB_RUN_ATTEMPT") == "1"
             and os.environ.get("GITHUB_REPOSITORY") == "SmileMaskL/benefit-hunter"
             and os.environ.get("GITHUB_REF") == "refs/heads/main"
         )
-        if now.weekday() > 4 or minutes >= 23*60+45 or (minutes < SLOTS[slot] and not recover_today):
+        if now.weekday() > 4 or minutes >= DAY_END or (minutes < SLOTS[slot] and not recover_today):
             return "defer", False, "평일 발행 시간 밖에 도착한 예약을 건너뜁니다."
+        if recover_today:
+            return "build", True, "지연된 정규 예약에서 오늘 보관본이 없어 당일 발행을 시작합니다."
         force = False
     late = not exists and minutes >= SLOTS["17 18 * * 0-4"] + 30
     if exists and not force:

@@ -279,6 +279,15 @@ def main():
         "uncertain": "::warning::디스코드 메시지 생성 미확인. 중복 방지를 위해 재전송하지 않습니다.",
     }
     print(messages[result])
+    # Only the fixed outcome goes to Actions. A claim is not a receipt.
+    # A reporting failure must never trigger a second Discord POST.
+    if os.environ.get("GITHUB_OUTPUT"):
+        try:
+            with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as stream:
+                print("notice_result=" + result, file=stream)
+        except OSError:
+            print("::warning::공지 상태 기록 실패. 재발송하지 않습니다.")
+            return 1
     return int(result in ("withheld", "uncertain"))
 
 

@@ -119,6 +119,10 @@ jobs:
           fi
           python3 automation/edition_guard.py
 
+      - name: 발행 보류 · 시간 또는 실행 조건 미충족
+        if: steps.guard.outputs.action == 'defer'
+        run: echo '이번 예약에서는 새 글을 만들지 않았습니다.' >> "$GITHUB_STEP_SUMMARY"
+
       - name: 복구 발행 전 공개 공지 채널 확인 (읽기 전용)
         if: steps.guard.outputs.recovery == 'true' && steps.guard.outputs.action == 'build'
         env:
@@ -348,6 +352,7 @@ jobs:
           fi
           echo "오늘의 정규 발행 근거가 없어 공지를 생략합니다."
       - name: 디스코드 공지 전용 채널에 날짜와 건수 및 공개 링크만 전달
+        id: notice
         if: steps.once.outputs.ok == 'true'
         env:
           BENEFIT_DISCORD_ENABLED: ${{ vars.BENEFIT_DISCORD_ENABLED }}
@@ -364,3 +369,17 @@ jobs:
           FORCE: ${{ inputs.force && 'true' || 'false' }}
           ARCHIVE_ADDED_ONCE: ${{ steps.once.outputs.ok }}
         run: python3 -I -S -B automation/discord_digest.py
+
+      # The job steps API exposes these fixed outcomes without raw log access.
+      - name: 디스코드 · 메시지 생성 확인
+        if: ${{ !cancelled() && steps.notice.outputs.notice_result == 'accepted' }}
+        run: echo '디스코드에서 지정 채널의 새 메시지 생성을 확인했습니다.' >> "$GITHUB_STEP_SUMMARY"
+      - name: 디스코드 · 중복 시도 차단
+        if: ${{ !cancelled() && steps.notice.outputs.notice_result == 'duplicate' }}
+        run: echo '기존 시도 기록으로 재전송을 차단했습니다. 최초 결과는 최초 실행에서 확인하세요.' >> "$GITHUB_STEP_SUMMARY"
+      - name: 디스코드 · 응답 미확인
+        if: ${{ !cancelled() && steps.notice.outputs.notice_result == 'uncertain' }}
+        run: echo '메시지 생성 여부를 확인하지 못했습니다. 채널을 확인하고 다시 보내지 마세요.' >> "$GITHUB_STEP_SUMMARY"
+      - name: 디스코드 · 전송 보류
+        if: ${{ !cancelled() && (steps.notice.outputs.notice_result == 'withheld' || steps.notice.outputs.notice_result == 'disabled' || steps.once.outputs.ok != 'true') }}
+        run: echo '발행 이력 또는 전송 조건이 충족되지 않아 공지를 보내지 않았습니다.' >> "$GITHUB_STEP_SUMMARY"

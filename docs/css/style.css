@@ -414,6 +414,62 @@ main { max-width: 880px; margin: 0 auto; padding: 0 20px 64px; }
 .digest-list li a:hover { color: var(--primary); }
 .digest-list .meta { color: var(--text-sub); font-size: .82rem; }
 
+/* 이번 발행 공고 찾기 */
+.digest-grid[hidden], .digest-card[hidden], .digest-list[hidden], .digest-list > li[hidden] { display: none; }
+.digest-filter {
+  margin-top: 28px;
+  padding: 16px 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card-bg);
+  box-shadow: var(--shadow-sm);
+}
+.filter-line, .filter-options {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 12px;
+}
+.filter-line label { font-weight: 800; }
+.filter-line input, .filter-line button {
+  min-height: 44px;
+  font: inherit;
+  padding: 7px 12px;
+  border-radius: 10px;
+  color: var(--text);
+}
+.filter-line input {
+  flex: 1;
+  min-width: 0;
+  background: var(--bg);
+  border: 1px solid var(--text-sub);
+}
+.filter-line button {
+  background: var(--accent-bg);
+  color: var(--primary);
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+.filter-line button:hover { border-color: currentColor; }
+.digest-filter :focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+.filter-options { margin-top: 6px; font-size: .92rem; }
+.filter-options label { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; }
+.filter-options input { margin: 0; width: 18px; height: 18px; accent-color: var(--primary); }
+.filter-options [role="status"] { font-weight: 700; color: var(--primary); }
+.digest-filter small { display: block; color: var(--text-sub); }
+.dday-badge.expired { background: var(--bg); color: var(--text-sub); }
+.hero[data-previous-edition] .tagline { color: #fcd88e; }
+@media (max-width: 540px) {
+  .digest-filter { padding: 12px; }
+  .filter-line label { flex-basis: 100%; }
+  .filter-line { column-gap: 8px; }
+  .filter-line button { padding-inline: 8px; }
+  .digest-filter small { margin-top: 6px; }
+}
+@media print { .digest-filter { display: none; } }
+
 /* ---------- 구독 박스 ---------- */
 .subscribe-box {
   max-width: 640px;
