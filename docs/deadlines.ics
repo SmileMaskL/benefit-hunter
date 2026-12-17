@@ -3,20 +3,6 @@ VERSION:2.0
 PRODID:-//benefit-hunter//deadlines//KO
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
-UID:44c0fae08942a9bd5096c9c990fa5f3a@benefit-hunter
-DTSTAMP:20261216T000000Z
-DTSTART;VALUE=DATE:20261216
-SUMMARY:[마감] 2026년 강북창업지원센터 12월 창업상담 프로그램 참가자 모집 (광운대학교산학협력단)
-URL:http://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&id=179961
-END:VEVENT
-BEGIN:VEVENT
-UID:58f237138437297415f646a74dfefda6@benefit-hunter
-DTSTAMP:20261216T000000Z
-DTSTART;VALUE=DATE:20261216
-SUMMARY:[마감] 2026년 스타트업 전문 분야 컨설팅 WEEK 참여자 모집 (스테이지나인)
-URL:http://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&id=179986
-END:VEVENT
-BEGIN:VEVENT
 UID:9ce3a19da5a49d3b8f9e35c2e58c141c@benefit-hunter
 DTSTAMP:20261217T000000Z
 DTSTART;VALUE=DATE:20261217
@@ -43,6 +29,13 @@ DTSTAMP:20261218T000000Z
 DTSTART;VALUE=DATE:20261218
 SUMMARY:[마감] 2030 해외창업 아카데미 (재단법인 한국시장경제진흥원)
 URL:http://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&id=179893
+END:VEVENT
+BEGIN:VEVENT
+UID:a46bf9e1c568ee63b74b82880fe34e73@benefit-hunter
+DTSTAMP:20261218T000000Z
+DTSTART;VALUE=DATE:20261218
+SUMMARY:[마감] 2027년 상반기 KDB NextONE 대구 1기 스타트업 모집 (씨엔티테크(주))
+URL:http://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&id=179828
 END:VEVENT
 BEGIN:VEVENT
 UID:795698cd2b180dc60774d2d3253b0af5@benefit-hunter
@@ -260,6 +253,13 @@ DTSTAMP:20270301T000000Z
 DTSTART;VALUE=DATE:20270301
 SUMMARY:[마감] 앤틀러코리아 인셉션 프로그램 9기 모집 (앤틀러코리아)
 URL:http://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&id=179902
+END:VEVENT
+BEGIN:VEVENT
+UID:0e806c724a2d12e7b15f77c3d32b3c7d@benefit-hunter
+DTSTAMP:20270331T000000Z
+DTSTART;VALUE=DATE:20270331
+SUMMARY:[마감] 2027년 청년농산업 창업지원센터 보육생  모집 (경북대학교 상주캠퍼스)
+URL:http://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&id=179685
 END:VEVENT
 BEGIN:VEVENT
 UID:052a5f4812959bcd97e19d504e0edb3e@benefit-hunter
