@@ -1,10 +1,10 @@
-🎯 지원금헌터 — [지원금헌터] 오늘 마감 D-0, 2027년 한국장학재단 창업기숙사 입 외 24건
+🎯 지원금헌터 — [지원금헌터] 오늘 마감 D-0, 2027년도 초격차 스타트업 프로젝트 외 39건
 
-[D-0] 2027년 한국장학재단 창업기숙사 입주생 모집 안내 (한국장학재단)
-  마감: 2026-11-27 ~ 2026-12-22 18:00 · http://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&id=179908
-[D-1] 2027년도 초격차 스타트업 프로젝트 기술 사업화 주관기관 모집 공고 (창업진흥원)
+[D-0] 2027년도 초격차 스타트업 프로젝트 기술 사업화 주관기관 모집 공고 (창업진흥원)
   마감: 2026-12-04 ~ 2026-12-23 15:00 · http://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&id=179953
-[D-1] 실패하지 않는 사업계획서 작성 전략 : PSST 구조 완전 정복(제12차 DDM 벤처스타트업 아카데미) (광운대학교산학협력단)
+[D-0] 실패하지 않는 사업계획서 작성 전략 : PSST 구조 완전 정복(제12차 DDM 벤처스타트업 아카데미) (광운대학교산학협력단)
   마감: 2026-12-14 ~ 2026-12-23 10:00 · http://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&id=179993
+[D-1] 2027 첨단산업 스케일업 참여 희망기업 수요조사 (의정부시청)
+  마감: 2026-12-03 ~ 2026-12-24 18:00 · http://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&id=179947
 
 전체 목록 보기: https://smilemaskl.github.io/benefit-hunter/
