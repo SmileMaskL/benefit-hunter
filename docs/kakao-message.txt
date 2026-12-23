@@ -1,10 +1,10 @@
-🎯 지원금헌터 — [지원금헌터] 오늘 마감 D-0, 2027년도 초격차 스타트업 프로젝트 외 39건
+🎯 지원금헌터 — [지원금헌터] 오늘 마감 D-0, 2027 첨단산업 스케일업 참여 희망 외 39건
 
-[D-0] 2027년도 초격차 스타트업 프로젝트 기술 사업화 주관기관 모집 공고 (창업진흥원)
-  마감: 2026-12-04 ~ 2026-12-23 15:00 · http://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&id=179953
-[D-0] 실패하지 않는 사업계획서 작성 전략 : PSST 구조 완전 정복(제12차 DDM 벤처스타트업 아카데미) (광운대학교산학협력단)
-  마감: 2026-12-14 ~ 2026-12-23 10:00 · http://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&id=179993
-[D-1] 2027 첨단산업 스케일업 참여 희망기업 수요조사 (의정부시청)
+[D-0] 2027 첨단산업 스케일업 참여 희망기업 수요조사 (의정부시청)
   마감: 2026-12-03 ~ 2026-12-24 18:00 · http://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&id=179947
+[D-4] 2027년 중소기업 인재 키움 플러스 훈련 참여기업 모집 공고(헬로월드랩스) (고용노동부)
+  마감: 2026-12-23 ~ 2026-12-28 · https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128522
+[D-4] 2027. 야탑유스센터 청년성장지원『이룸』카페 초기창업팀 모집 (야탑유스센터)
+  마감: 2026-12-21 ~ 2026-12-28 23:59 · http://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&id=179991
 
 전체 목록 보기: https://smilemaskl.github.io/benefit-hunter/
