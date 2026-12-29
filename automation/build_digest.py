@@ -303,7 +303,7 @@ def nav_links(prefix: str = "") -> str:
     docs/archive/YYYY-MM-DD.html은 "../" (예전엔 같은 HTML을 archive/에도 그대로
     저장해서 css/js/메뉴 링크가 전부 archive/css/... 로 깨졌다. canonical이
     아카이브 쪽이라 검색엔진·애드센스 심사도 깨진 페이지를 보게 됐었다)."""
-    return f"""<a href="{prefix or './'}">오늘의 발행</a>
+    return f"""<a href="{prefix or './'}">최신 발행분</a>
       <a href="{prefix}archive/">아카이브·검색</a>
       <a href="{prefix}guide.html">신청 가이드</a>
       <a href="{prefix}widget.html">위젯 심기</a>
@@ -407,7 +407,7 @@ def render_html(entries: list[dict], today: date, *, embeddable: bool = False, f
     if is_archive:
         page_title = f"{today.isoformat()} 정부지원사업 마감임박 목록 | 지원금헌터"
     else:
-        page_title = "정부지원금·지원사업 마감임박 모음 (매일 업데이트) | 지원금헌터"
+        page_title = "정부지원금·지원사업 마감임박 모음 | 지원금헌터"
     top_title = top[0]["title"] if top else "오늘의 지원사업"
     # 예전 설명은 오늘의 TOP1 공고 하나로만 채워져서("마감임박 D-3: 성북구
     # 중장년 기술창업센터 입주기업...") 검색 결과에 특정 지역·업종 공고 하나만
@@ -417,9 +417,9 @@ def render_html(entries: list[dict], today: date, *, embeddable: bool = False, f
     # 예시로만 뒤에 붙인다.
     if top:
         hook = f"D-{top[0]['days_left']} {top_title}" if top[0]["days_left"] is not None else top_title
-        description = f"오늘 {len(entries)}건 중 마감임박 {len(top)}건 — {hook[:40]} 등. 정부·지자체 지원금을 매일 자동 업데이트합니다."
+        description = f"{today.isoformat()} 발행분 {len(entries)}건 중 마감임박 {len(top)}건 — {hook[:40]} 등. 원문에서 접수 시각과 신청 대상을 확인하세요."
     else:
-        description = "정부·지자체 지원금·지원사업 마감임박 데일리 큐레이션. 매일 자동 업데이트됩니다."
+        description = "지역과 신청 자격, 마감 시각을 확인하는 정부·지자체 지원사업 안내입니다."
     site_verification = (
         (f'<meta name="google-site-verification" content="{escape(GOOGLE_SITE_VERIFICATION)}">\n' if GOOGLE_SITE_VERIFICATION else "")
         + (f'<meta name="naver-site-verification" content="{escape(NAVER_SITE_VERIFICATION)}">\n' if NAVER_SITE_VERIFICATION else "")
@@ -460,7 +460,9 @@ def render_html(entries: list[dict], today: date, *, embeddable: bool = False, f
 {json_ld}""" if not for_email else ""
     subscribe_html = "" if (for_email or embeddable) else render_subscribe_box()
     css_link = EMAIL_STYLE if for_email else f'<link rel="stylesheet" href="{p}css/style.css">'
-    head_extra = "" if for_email else f"{_ga_snippet()}{_adsense_head_snippet()}"
+    head_extra = "" if for_email else _ga_snippet()
+    if entries and not (for_email or embeddable or is_archive):
+        head_extra += _adsense_head_snippet()
     # 2026-12-09: 날짜별 아카이브는 외부 공고 목록을 그대로 담은 페이지라 애드센스가
     # "가치가 별로 없는 콘텐츠"로 판단하는 주 원인이 된다. 검색 색인(noindex)과
     # 광고에서 모두 빼고, 사람이 지난 공고를 찾아보는 용도로만 남긴다.
@@ -471,7 +473,7 @@ def render_html(entries: list[dict], today: date, *, embeddable: bool = False, f
     # 너무 높았던 게 원인으로 보인다. 재검토를 통과하려고 본문 맨 아래 1개만 남긴다.
     top_ad = ""
     mid_ad = ""
-    bottom_ad = "" if (for_email or embeddable or is_archive) else _ad_slot("bottom")
+    bottom_ad = "" if (for_email or embeddable or is_archive or not entries) else _ad_slot("bottom")
     left_side = ""
     right_side = ""
     affiliate_html_top = "" if (for_email or embeddable) else render_affiliate_banner("top")
@@ -487,7 +489,7 @@ def render_html(entries: list[dict], today: date, *, embeddable: bool = False, f
 </header>"""
     scripts = "" if for_email else f'<script src="{p}js/common.js"></script>'
 
-    body_count = f"오늘 마감임박 {len(top)}건 포함, 총 {len(entries)}건"
+    body_count = f"마감 임박 {len(top)}건 포함, 총 {len(entries)}건"
     soonest = top[0]["days_left"] if top and top[0]["days_left"] is not None else None
     giant = f"D-{soonest}" if soonest is not None else "NEW"
     urgent_count = sum(1 for e in entries if e["days_left"] is not None and e["days_left"] <= 3)
@@ -516,11 +518,11 @@ def render_html(entries: list[dict], today: date, *, embeddable: bool = False, f
   <div class="hero-inner">
     <span class="hero-kicker">지원금헌터 · {today.isoformat()}</span>
     <div class="hero-giant">{giant}</div>
-    <h1>오늘 마감임박 지원사업, 지금 확인하세요</h1>
-    <p class="tagline">{escape(body_count)} · 기업마당 + K-Startup 공식 소스 실시간 수집</p>
+    <h1>발행일 기준 마감이 가까운 지원사업</h1>
+    <p class="tagline">{escape(body_count)} · 기업마당·K-Startup 원문을 발행 때 수집</p>
     <div class="trust-badge on-dark"><span class="pulse-dot"></span> 평일에 자동으로 갱신합니다. 최신 발행일은 위 날짜를 확인하세요.</div>
     <div class="hero-actions">
-      <button class="btn-primary" onclick="shareCurrentPage('오늘의 마감임박 지원금 확인하세요')">🔗 오늘의 발행 공유하기</button>
+      <button class="btn-primary" onclick="shareCurrentPage('마감이 가까운 지원사업 확인하기')">🔗 최신 발행분 공유하기</button>
       <a class="btn-secondary" href="{widget_link}">내 블로그에 위젯 심기</a>
     </div>
     {quicknav}
@@ -551,11 +553,17 @@ def render_html(entries: list[dict], today: date, *, embeddable: bool = False, f
     body_main = f"""<div class="page-shell">
 {left_side}
 <main>
+<section aria-label="마감일 확인 방법" style="padding:1rem;margin:1rem 0;border:1px solid #afbac9;border-radius:12px">
+  <h2 style="font-size:1.15rem;margin-top:0">마감일과 접수 완료를 따로 확인하세요</h2>
+  <p>D-0은 위에 적힌 발행일에 마감하는 공고입니다. 지난 발행분을 보는 경우 이미 끝났을 수 있습니다. 관심 공고의 원문에서 접수 시간과 정정 공지를 먼저 확인하세요.</p>
+  <p>예를 들어 16시 마감이라면 15시 50분에 임시 저장한 신청서만으로는 접수가 확인되지 않습니다. 제출 후 접수 번호나 완료 화면을 남기세요.</p>
+  <a href="https://smilemaskl.github.io/benefit-hunter/guide.html#deadline">소재지와 업력 기준을 대조하는 예시 보기</a>
+</section>
 {affiliate_html_top}
 {top_ad}
 {stat_bar}
 {subscribe_html}
-<h2 class="section-title" id="top3">🔥 오늘의 마감임박 TOP {len(top)}</h2>
+<h2 class="section-title" id="top3">🔥 마감일이 가까운 공고 TOP {len(top)}</h2>
 <div class="digest-grid">
 {top_html or '<p>표시할 항목이 없습니다.</p>'}
 </div>
@@ -575,7 +583,7 @@ def render_html(entries: list[dict], today: date, *, embeddable: bool = False, f
 {right_side}
 </div>""" if not for_email else f"""
 {top_ad}
-<h2 class="section-title">🔥 오늘의 마감임박 TOP {len(top)}</h2>
+<h2 class="section-title">🔥 마감일이 가까운 공고 TOP {len(top)}</h2>
 <div class="digest-grid">
 {top_html or '<p>표시할 항목이 없습니다.</p>'}
 </div>
@@ -758,24 +766,18 @@ def render_archive_index() -> str:
 
 
 def render_sitemap(today: date) -> str:
-    """sitemap.xml을 실제 아카이브 파일 목록 기준으로 매번 새로 만든다.
-
-    이전엔 손으로 쓴 정적 sitemap.xml(URL 3개, lastmod 없음)이었다 — 검색
-    엔진에 "이 사이트에 매일 새 페이지가 쌓인다"는 신호를 정확히 주려면
-    실제로 존재하는 아카이브 페이지 전부와 정확한 최종수정일(lastmod)이
-    있어야 한다. sitemap 자체를 여러 개 등록한다고 검색 순위가 오르는 게
-    아니라, **이렇게 실제 콘텐츠를 빠짐없이·정확하게 담은 사이트맵 하나**가
-    중요하다(SEO_SETUP.md 참고).
-    """
+    """공개 홈과 검색 가능한 안내 페이지에만 실제 수정일을 표시한다."""
     base = f"{PAGES_URL}/" if PAGES_URL else "https://smilemaskl.github.io/benefit-hunter/"
     urls = [(base, today, "daily", "1.0")]
 
     # 2026-12-09: 날짜별 아카이브(외부 공고 목록)는 noindex 처리했으므로 사이트맵에 넣지 않는다.
 
     # 2026-12-10: 아카이브 검색 페이지도 noindex라 사이트맵에서 뺀다.
-    urls.append((f"{base}guide.html", today, "monthly", "0.7"))
-    urls.append((f"{base}about.html", today, "yearly", "0.3"))
-    urls.append((f"{base}privacy.html", today, "yearly", "0.2"))
+    # 정적 페이지를 수정할 때만 갱신한다. 매일 공고 발행일로 바꾸지 않는다.
+    static_updated = date(2026, 12, 29)
+    urls.append((f"{base}guide.html", static_updated, "monthly", "0.7"))
+    urls.append((f"{base}about.html", static_updated, "yearly", "0.3"))
+    urls.append((f"{base}privacy.html", static_updated, "yearly", "0.2"))
 
     entries_xml = "\n".join(
         f"""  <url>
