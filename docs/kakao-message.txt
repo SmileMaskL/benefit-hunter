@@ -1,10 +1,10 @@
-🎯 지원금헌터 — [지원금헌터] 오늘 마감 D-0, 동국대학교 창업보육센터(서울) 신규  외 39건
+🎯 지원금헌터 — [지원금헌터] 오늘 마감 D-0, 「제1회 한-요르단 기술융합포럼(UJ 외 39건
 
-[D-0] 동국대학교 창업보육센터(서울) 신규 입주기업 모집 공고 (동국대학교창업기술본부)
-  마감: 2026-11-27 ~ 2026-12-29 11:00 · http://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&id=179910
-[D-1] 2027년 예비마을기업 지정 연장(변경) 공고 (경기도)
-  마감: 2026-12-09 ~ 2026-12-30 · https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128550
-[D-1] 2027년 특구사업자 책임보험 지원 프로그램 모집 공고(경남 생활 밀착형 수소모빌리티 규제자유특구) (경상남도)
-  마감: 2026-12-24 ~ 2026-12-30 · https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128549
+[D-0] 「제1회 한-요르단 기술융합포럼(UJTCF 2027)」한국 스타트업 참가 공모 (한국생산성본부)
+  마감: 2026-12-24 ~ 2026-12-30 18:00 · http://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&id=180027
+[D-0] 동작구 청석창업지원센터 공유오피스 입주기업(창업자 및 예비창업자) 모집 공고 (동작구청)
+  마감: 2026-12-14 ~ 2026-12-30 18:00 · http://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&id=179997
+[D-1] 2026 벤처확인 인증준비기업 맞춤형 무료 진단 지원사업 ((주)엠비즈플래닛(혁신기술경영지원센터))
+  마감: 2026-12-01 ~ 2026-12-31 23:59 · http://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&id=179925
 
 전체 목록 보기: https://smilemaskl.github.io/benefit-hunter/
