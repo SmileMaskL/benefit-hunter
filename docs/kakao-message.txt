@@ -1,10 +1,10 @@
-🎯 지원금헌터 — [지원금헌터] 오늘 마감 D-0, 2026 벤처확인 인증준비기업 맞춤형 외 39건
+🎯 지원금헌터 — [지원금헌터] 오늘 마감 D-6, 2027년 이탈리아 코스모프로프 볼로 외 14건
 
-[D-0] 2026 벤처확인 인증준비기업 맞춤형 무료 진단 지원사업 ((주)엠비즈플래닛(혁신기술경영지원센터))
-  마감: 2026-12-01 ~ 2026-12-31 23:59 · http://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&id=179925
-[D-0] 기술기반 성장유망기업 발굴 및 정부지원사업 연계 참여기업 모집 ((주)엠비즈플래닛(혁신기술경영지원센터))
-  마감: 2026-12-03 ~ 2026-12-31 18:00 · http://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&id=179937
-[D-0] 2026년「스마트제조창업 팩토리관」입주기업 추가 모집 공고 (충북테크노파크)
-  마감: 2026-12-01 ~ 2026-12-31 23:59 · http://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&id=179921
+[D-6] 2027년 이탈리아 코스모프로프 볼로냐 뷰티 전시회 참여기업 모집 공고 (전북특별자치도)
+  마감: 2026-12-30 ~ 2027-01-07 · https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128640
+[D-6] 2027년 일본 국제 식품박람회 충북관 참여기업 모집 공고 (충청북도)
+  마감: 2026-12-29 ~ 2027-01-07 · https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128630
+[D-11] 2027년 1차 무역사절단(프랑스ㆍ스페인) 참여기업 모집 공고 (전북특별자치도)
+  마감: 2026-12-30 ~ 2027-01-12 · https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128641
 
 전체 목록 보기: https://smilemaskl.github.io/benefit-hunter/
